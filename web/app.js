@@ -79,8 +79,48 @@
     return (a + b).toLocaleUpperCase();
   }
   // Voice questions carry a hidden note telling the bot which language to answer in.
-  var LANG_NOTE = /\s*\[Voice language: (English|Hindi|Gujarati)\]\s*$/;
-  function stripLangNote(t) { return String(t == null ? '' : t).replace(LANG_NOTE, ''); }
+  // Voice questions carry a hidden note telling the bot which language to answer in.
+  // (Older chats used "[Voice language: ...]"; that wording polluted knowledge retrieval, so new questions use "[Spoken reply: ...]".)
+  var LANG_NOTE = /\s*\[(?:Voice language|Spoken reply): (English|Hindi|Gujarati)\]\s*/g;
+  // Every question carries a hidden search hint so the keyword index always finds the core "What is AirQube / Whitelion" knowledge,
+  // including for Hindi and Gujarati questions (the keyword index cannot read Hindi/Gujarati script).
+  var HINT_NOTE = /\s*\[Hint:[^\]]*\]\s*/g;
+  function stripLangNote(t) { return String(t == null ? '' : t).replace(LANG_NOTE, ' ').replace(HINT_NOTE, ' ').trim(); }
+  var SEARCH_MAP = [
+    [/\bwhite[\s-]*li(?:ne|on)\b|\bwhiteline\b|व्हाइट[\s]*लायन|व्हाईट[\s]*लायन|વ્હાઇટ[\s]*લાયન|વ્હાઈટ[\s]*લાયન|વાઈટ[\s]*લાયન/i, 'Whitelion'],
+    [/एयर[\s]*क्यूब|एयरक्यूब|એર[\s]*ક્યુબ|એરક્યુબ|\bair[\s-]*cube\b|\bairqube\b/i, 'AirQube'],
+    [/एयर[\s]*होम|એર[\s]*હોમ|\bair[\s-]*home\b/i, 'AirHome Pro app'],
+    [/एयर[\s]*लॉक|એર[\s]*લોક|स्मार्ट[\s]*लॉक|સ્માર્ટ[\s]*લોક/, 'AirLock smart lock'],
+    [/एयर[\s]*सेंसर|એર[\s]*સેન્સર|सेंसर|સેન્સર/, 'AirSensor sensor'],
+    [/एयर[\s]*कर्टेन|એર[\s]*કર્ટેન|पर्दे|પડદા|curtains?/i, 'AirCurtain curtains'],
+    [/एयर[\s]*ब्लास्टर|એર[\s]*બ્લાસ્ટર/, 'AirBlaster IR remote'],
+    [/पैनल|પેનલ|स्विच|સ્વિચ|\bpanels?\b|touch/i, 'smart touch panel'],
+    [/गेटवे|ગેટવે|\bgateways?\b/i, 'gateway'],
+    [/रिले|રિલે|\brelays?\b/i, 'relay'],
+    [/वारंटी|वारण्टी|વોરંટી|વોરન્ટી|ગેરંટી|गरंटी|\bwarrant(?:y|ies)\b|\bguarantee\b/i, 'warranty'],
+    [/कीमत|क़ीमत|दाम|price|cost|કિંમત|કિમત|ભાવ|કોસ્ટ|कॉस्ट/i, 'price'],
+    [/प्लानिंग|प्लान|planning|plan|પ્લાનિંગ|પ્લાન|આયોજન/i, 'planning home rooms'],
+    [/इंस्टॉलेशन|इंस्टालेशन|वायरिंग|ઇન્સ્ટોલેશન|વાયરિંગ|install|wiring/i, 'installation wiring'],
+    [/कंपनी|कम्पनी|કંપની|\bcompany\b|\babout\b|बारे में|વિશે|બાબત/i, 'Whitelion company'],
+    [/फिलॉसफी|फिलॉसफ़ी|दर्शन|ફિલોસોફી|ફિલસૂફી|philosophy|vision|mission|विज़न|मिशन|વિઝન|મિશન/i, 'Whitelion brand philosophy vision mission'],
+    [/प्रोडक्ट|उत्पाद|પ્રોડક્ટ|\bproducts?\b|\brange\b/i, 'Whitelion products portfolio'],
+    [/सीन|સીન|\bscenes?\b/i, 'scenes'],
+    [/ऑटोमेशन|ઓટોમેશન|automation|schedule|शेड्यूल|શેડ્યૂલ/i, 'automation scenes'],
+    [/पोश|પોશ|\bposh\b/i, 'Posh Series touch panel'],
+    [/क्वार्ट्ज|ક્વાર્ટ્ઝ|\bquartz\b/i, 'Quartz Series touch panel'],
+    [/एयर[\s]*टच|એર[\s]*ટચ|\bairtouch\b/i, 'AirTouch Series'],
+    [/एयर[\s]*ग्लास|એર[\s]*ગ્લાસ|\bairglass\b/i, 'AirGlass Series'],
+    [/\bstanza\b|स्टैंज़ा|स्टैंजा|સ્ટાન્ઝા|experience cent/i, 'Stanza experience centre'],
+    [/ज़िगबी|जिगबी|ઝિગબી|\bzigbee\b/i, 'Zigbee'],
+    [/\bknx\b/i, 'KNX Zigbee']
+  ];
+  function searchHint(q) {
+    var terms = ['wlcoreidentity'], seen = {};
+    SEARCH_MAP.forEach(function (m) {
+      if (m[0].test(q) && !seen[m[1]]) { seen[m[1]] = 1; terms.push(m[1]); }
+    });
+    return '\n\n[Hint: ' + terms.join(', ') + ']';
+  }
 
   function addMessage(role, text) {
     var row = document.createElement('div');
@@ -91,7 +131,7 @@
     else { av.textContent = initials(state.lead && state.lead.name); av.setAttribute('aria-label', 'You'); }
     var bub = document.createElement('div');
     bub.className = 'bubble ' + role;
-    if (role === 'bot') bub.innerHTML = renderMarkdown(text); else bub.textContent = stripLangNote(text);
+    if (role === 'bot') bub.innerHTML = renderMarkdown(stripLangNote(text)); else bub.textContent = stripLangNote(text);
     if (role === 'bot') { row.appendChild(av); row.appendChild(bub); } else { row.appendChild(bub); row.appendChild(av); }
     messages.appendChild(row);
     scrollDown();
@@ -103,7 +143,7 @@
     var p1 = document.createElement('p');
     p1.textContent = (first ? 'Hi ' + first + '! ' : 'Hi! ') + "I'm AirBot by Whitelion.";
     var p2 = document.createElement('p');
-    p2.textContent = 'Ask me about AirQube panels, control panels, gateways, locks, sensors, installation, the AirHome Pro app or warranty.';
+    p2.textContent = 'Ask me about Whitelion, AirQube, smart touch panels, the AirHome Pro app, locks, sensors, curtains, installation or warranty.';
     bub.appendChild(p1); bub.appendChild(p2);
     var chips = document.createElement('div');
     chips.className = 'chips';
@@ -374,7 +414,7 @@
     text = String(text || '').trim();
     if (!text || state.busy || !state.lead) return;
     addMessage('user', text);
-    var queryText = apiText ? String(apiText) : text;
+    var queryText = (apiText ? String(apiText) : text) + searchHint(text);
     $('textInput').value = ''; autoGrow();
     setBusy(true);
     var bub = addMessage('bot', '');
@@ -411,11 +451,11 @@
           if (ev.conversation_id && !state.conversationId) state.conversationId = ev.conversation_id;
           if (ev.event === 'message' || ev.event === 'agent_message') {
             answer += ev.answer || '';
-            bub.innerHTML = renderMarkdown(answer);
+            bub.innerHTML = renderMarkdown(stripLangNote(answer));
             scrollDown();
           } else if (ev.event === 'message_replace') {
             answer = ev.answer || '';
-            bub.innerHTML = renderMarkdown(answer);
+            bub.innerHTML = renderMarkdown(stripLangNote(answer));
           } else if (ev.event === 'error') {
             failed = true;
             bub.innerHTML = renderMarkdown(/rate limit|429/i.test(ev.message || '') ? friendlyError(429) : friendlyError(500));
@@ -661,7 +701,7 @@
         var lang = rec.lang !== 'auto' ? rec.lang : out.language;
         if (!lang || lang === 'auto') lang = scriptLang(out.text);
         var note = { en: 'English', hi: 'Hindi', gu: 'Gujarati' }[lang];
-        send(out.text, note && lang !== 'en' ? out.text + '\n\n[Voice language: ' + note + ']' : out.text);
+        send(out.text, note && lang !== 'en' ? out.text + '\n\n[Spoken reply: ' + note + ']' : out.text);
       }
     } catch (e) {
       toast(e && e.status === 429 ? 'Many visitors are using voice right now. Please try again in a few seconds.' : 'Voice input failed. Please type your question.');

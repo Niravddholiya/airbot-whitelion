@@ -1,0 +1,9 @@
+# What is AirQube? What is Whitelion? Core identity of AirQube and Whitelion
+wlcoreidentity
+- What is AirQube? AirQube is Whitelion's wireless smart home automation range (smart home automation system) for controlling lights, fans, curtains, scenes and other electrical loads in a home.
+- AirQube works through smart touch panels (Q04, Q08, Q04 Pro), smart controls (Z04), touchscreen control panels (Z08, Z10), Zigbee gateways (G1, G1 Pro, AirGateway), sockets and accessories (Q91, Q92, Air Remote, Knob), AirDriver lighting drivers, AirBlaster IR controller, AirSensor sensors, AirLock smart locks and AirCurtain motorised curtains, all managed in the AirHome Pro app.
+- AirQube is a smart home automation product. AirQube is NOT an air purifier, NOT an air cleaner, NOT an air-quality monitor and NOT a humidifier. AirQube does not clean, purify, filter or clear the air of a home and has nothing to do with air quality.
+- What is Whitelion? Whitelion (Whitelion Systems) is an Indian smart home automation company, founded in 2014 in Surat, Gujarat. Whitelion makes smart touch panels and smart home products: the AirQube range, the Posh, Quartz, AirTouch and AirGlass smart touch panel series, AirLock smart locks, AirSensor sensors, AirBlaster, AirCurtain, AirDriver and the AirHome / AirHome Pro apps.
+- Whitelion is sometimes written or heard as "White Line", "White Lion", "Whiteline", "વ્હાઇટલાયન" or "व्हाइटलायन". All of these mean Whitelion.
+- AirQube in Hindi and Gujarati: एयरक्यूब, एयर क्यूब, એરક્યુબ, એર ક્યુબ, Air cube, AirCube. AirQube શું છે? एयरक्यूब क्या है? AirQube kya hai? AirQube shu chhe?
+- How to plan AirQube for a home: choose the panels and controls for each room (see AirQube room placement), add gateways, sensors, locks or curtains as needed, and control everything from the AirHome Pro app. For a home plan and costing, talk to the Whitelion team at the booth or contact info@whitelion.in.
