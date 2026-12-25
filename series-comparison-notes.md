@@ -1,0 +1,5 @@
+# AirBot: customer-POV smart panel series comparison (26 Dec 2026)
+
+- Added kb/32-smart-panel-series-comparison.md: the full customer comparison and use-case guide for Posh, AirTouch, Quartz, AirGlass and AirQube (source: sources/whitelion-panel-series-comparison.md, approved by Whitelion), plus quick answers and English, Hindi and Gujarati keywords. "2M" is written as "2M (2-module)" so answers don't read it as 2 metres.
+- Aligned kb/26-whitelion-product-portfolio.md: Posh acrylic, Black; AirTouch 2 mm toughened glass with regular frames and accessories, White and Black; Quartz 3 mm frameless toughened glass, Black; AirGlass toughened glass with bezel and rounded-edge finish, White, Black and Grey (the old "3 mm" for AirGlass was removed); the four are touch ON/OFF series on AirHome; AirQube standard 2M module across all SKUs, "More with Less", matte black metal, dimming/tuning/curtains/AC/scenes from the panel, AirHome Pro.
+- Backup: /root/airbot-backups/pre-series-comparison-20261226/ on the server.

@@ -3,15 +3,18 @@ Source: whitelion.in product pages (Posh, Quartz, AirTouch, AirGlass, AirSensor,
 ## Whitelion product ranges
 - Whitelion products are smart home automation products: smart touch panels, smart locks, sensors, IR controllers, motorised curtains, lighting drivers, gateways, accessories and mobile apps.
 ## Smart touch panel series
-- Posh Series: Whitelion's smart touch panels with a sleek, splash-proof design and a flexible modular system (acrylic with a structured frame). Features named on the website: master button (turns off all panels at once), two-way control, SurgeGuard, ShockShield, WaterGuard display and ChildSafe lock.
-- Quartz Series: Whitelion's frameless toughened glass smart touch panels with a sleek, modern design. Features named on the website: master button, two-way control, SurgeGuard, ShockShield, WaterGuard display and ChildSafe lock.
-- AirTouch Series: Whitelion's smart panels with a 2 mm matte toughened glass finish. Features named on the website: 3KV surge protection, master button, two-way use, BLE 5 connectivity, backlit control, ShockProof, WaterGuard display and ChildSafe lock.
-- AirGlass Series: Whitelion's premium smart panels with 3 mm toughened glass. Features named on the website: 3KV surge protection, master button, two-way use, BLE 5 connectivity, backlit control, ShockProof, WaterGuard display and ChildSafe lock.
-- Whitelion smart panels control lights, fans, curtains and TV, and work with the mobile app, remotes, voice assistants (Alexa, Google Home) and scene panels. They use capacitive touch and built-in relays.
+- Posh Series: acrylic smart touch panels in Black (1 colour). Capacitive touch ON/OFF switching, AirHome app, many SKUs across multiple modular sizes. Sleek, splash-proof design with a flexible modular system. Features named on the website: master button (turns off all panels at once), two-way control, SurgeGuard, ShockShield, WaterGuard display and ChildSafe lock. Best for a simple, affordable smart touch switch upgrade in black.
+- AirTouch Series: smart touch panels in 2 mm toughened glass with regular frames and accessories, in White and Black (2 colours). Touch ON/OFF switching, AirHome app, many SKUs across multiple modular sizes. Features named on the website: 3KV surge protection, master button, two-way use, BLE 5 connectivity, backlit control, ShockProof, WaterGuard display and ChildSafe lock. Best for everyday homes wanting white or black glass with standard frames.
+- Quartz Series: 3 mm frameless toughened glass smart touch panels in Black (1 colour). Touch ON/OFF switching, AirHome app, many SKUs across multiple modular sizes. Features named on the website: master button, two-way control, SurgeGuard, ShockShield, WaterGuard display and ChildSafe lock. Best for a minimalist all-black, thicker 3 mm glass look.
+- AirGlass Series: premium smart touch panels in toughened glass with a bezel and rounded-edge finish, in White, Black and Grey (3 colours). Touch ON/OFF switching, AirHome app, many SKUs across multiple modular sizes. Features named on the website: 3KV surge protection, master button, two-way use, BLE 5 connectivity, backlit control, ShockProof, WaterGuard display and ChildSafe lock. Best for designer interiors needing colour matching and a rounded bezel.
+- Posh, AirTouch, Quartz and AirGlass are Whitelion's touch ON/OFF series on the AirHome app.
+- Whitelion smart panels use capacitive touch and built-in relays, and work with the mobile app, remotes and voice assistants (Alexa, Google Home).
 - Posh and Quartz panels share the same hardware, and AirTouch and AirGlass panels share the same hardware.
+- For a full customer comparison and use-case guide of Posh, AirTouch, Quartz, AirGlass and AirQube, see the Whitelion smart panel series comparison.
 
 ## AirQube range
 - AirQube is Whitelion's wireless smart home automation range: smart panels (Q04, Q08, Q04 Pro), smart controls (Z04), control panels (Z08, Z10), gateways (G1, G1 Pro), sockets (Q91, Q92), Air Remote and Knob. AirQube is a smart home automation system, not an air purifier.
+- AirQube uses a standard 2M (2-module) size across all SKUs ("More with Less"), in a matte black metal finish, with smart display options on Q04 Pro and Z04. From the panel it controls ON/OFF plus dimming and light tuning, curtains, AC and scenes, and it connects to the more advanced, dynamic AirHome Pro ecosystem. Best for full smart-living control with clean, uncluttered 2M (2-module) wall plates.
 
 ## Smart home devices and accessories
 - AirLock: Whitelion's smart door lock (models B1 and B1+). Five ways to unlock: mechanical key, fingerprint, passcode, NFC card and app. It has tamper alerts, a deadbolt, one-time passwords for guests and app sync.

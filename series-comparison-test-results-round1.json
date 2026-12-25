@@ -1,0 +1,42 @@
+[
+ {
+  "label": "compare-en",
+  "typed": "Compare Posh, Quartz, AirTouch, AirGlass and AirQube",
+  "sent": "Compare Posh, Quartz, AirTouch, AirGlass and AirQube\n\n[Hint: wlcoreidentity, AirQube, smart touch panel, Posh Series touch panel, Quartz Series touch panel, AirTouch Series, AirGlass Series]",
+  "answer": "**Quick comparison**\n\n| Series | Material & Finish | Colour options | Size flexibility | Main app | Key features |\n|--------|-------------------|----------------|------------------|----------|--------------|\n| **Posh** | Acrylic front | Black only | Many modular SKUs (1‑M, 2‑M, etc.) | AirHome (touch ON/OFF) | Simple, affordable smart‑touch upgrade |\n| **Quartz** | 3 mm frameless toughened glass | Black only | Same modular range as Posh | AirHome (touch ON/OFF) | Minimalist all‑black look, same hardware as Posh |\n| **AirTouch** | 2 mm toughened glass with regular frame | White, Black | Multiple modular SKUs | AirHome (touch ON/OFF) | Glass panel with standard frames, good for clean interiors |\n| **AirGlass** | Toughened glass with bezel & rounded edges | White, Black, Grey | Multiple modular SKUs | AirHome (touch ON/OFF) | Rounded bezel, more colour choices, premium finish |\n| **AirQube** | Matte‑black metal housing (2‑module “2M” size for all SKUs) | Matte Black | Fixed 2‑module size across the range | AirHome Pro | Direct control of dimming, light‑tuning, curtains, AC & scenes; richer ecosystem |\n\n**Choosing the right one**\n\n- **Posh** – Best if you want a quick, budget‑friendly upgrade and are fine with a black acrylic panel.  \n- **Quartz** – Ideal for a sleek, all‑black glass look without a frame.  \n- **AirTouch** – Good when you prefer glass in white or black with a standard frame.  \n- **AirGlass** – Choose this for colour variety (white, black, grey) and a rounded‑edge bezel.  \n- **AirQube** – Perfect for a unified control panel that does more than ON/OFF: dimming, tuning, curtains, AC and scenes, all from a single 2‑module metal panel using AirHome Pro.",
+  "err": null,
+  "conv": "34fe3468-931b-42d8-b417-8ca3f42e290d"
+ },
+ {
+  "label": "compare-gu",
+  "typed": "Posh, Quartz, AirTouch, AirGlass અને AirQube માં શું ફરક છે?",
+  "sent": "Posh, Quartz, AirTouch, AirGlass અને AirQube માં શું ફરક છે?\n\n[Hint: wlcoreidentity, AirQube, smart touch panel, Posh Series touch panel, Quartz Series touch panel, AirTouch Series, AirGlass Series]",
+  "answer": "**Posh, Quartz, AirTouch, AirGlass અને AirQube વચ્ચેનો મુખ્ય ફરક**  \n\n| શ્રેણી | મુખ્ય લક્ષણ | ઉપયોગ‑કેસ |  \n|--------|-------------|------------|  \n| **Posh** | એક્રિલિક, કાળો રંગ, સરળ ON/OFF ટચ | બજેટ‑મૈત્રીપૂર્ણ, ઝડપી અપગ્રેડ |  \n| **AirTouch** | 2 mm કઠોર ગ્લાસ, સફેદ/કાળો, નિયમિત ફ્રેમ | સામાન્ય રૂમ, સ્ટાન્ડર્ડ ફ્રેમ સાથે |  \n| **Quartz** | 3 mm ફ્રેમલેસ કઠોર ગ્લાસ, કાળો | મિનિમલિસ્ટ, બધું કાળો દેખાવ |  \n| **AirGlass** | કઠોર ગ્લાસ, બેજલ અને ગોળ ધાર, સફેદ/કાળો/ગ્રે | ડિઝાઇન‑કેન્દ્રિત, રંગ‑મેચિંગ |  \n| **AirQube** | 2 મોડ્યુલ (2 M) મેટ બ્લેક મેટલ, ડિમિંગ, લાઇટ ટ્યુનિંગ, કર્ટન, AC, સીન સીધા પેનલ પરથી | સંપૂર્ણ હોમ કંટ્રોલ, AirHome Pro સાથે |  \n\n**સારાંશ**  \n- **Posh** – સરળ, સસ્તું ON/OFF.  \n- **AirTouch** – ગ્લાસ, સ્ટાન્ડર્ડ ફ્રેમ.  \n- **Quartz** – ગ્લાસ, ફ્રેમલેસ, કાળો.  \n- **AirGlass** – ગ્લાસ, બેજલ, રંગ વિકલ્પો.  \n- **AirQube** – એક જ પેનલથી સંપૂર્ણ હોમ કંટ્રોલ, ડિમિંગ, AC, કર્ટન, સીન.",
+  "err": null,
+  "conv": "ca5a5ff7-e7f4-4307-a8dd-79c439460c53"
+ },
+ {
+  "label": "compare-hi",
+  "typed": "Posh, Quartz, AirTouch, AirGlass और AirQube में क्या अंतर है?",
+  "sent": "Posh, Quartz, AirTouch, AirGlass और AirQube में क्या अंतर है?\n\n[Hint: wlcoreidentity, AirQube, smart touch panel, Posh Series touch panel, Quartz Series touch panel, AirTouch Series, AirGlass Series]",
+  "answer": "Posh, Quartz, AirTouch और AirGlass Whitelion के **Touch ON/OFF** सीरीज़ हैं जो **AirHome** ऐप पर काम करते हैं। AirQube एक अलग स्मार्ट होम ऑटोमेशन रेंज है जो **AirHome Pro** ऐप पर चलती है।\n\nमुख्य अंतर:\n*   **Posh:** ब्लैक एक्रिलिक फिनिश।\n*   **AirTouch:** 2mm टाउन्ड ग्लास, व्हाइट और ब्लैक फ्रेम।\n*   **Quartz:** 3mm फ्रेमलेस टाउन्ड ग्लास, ब्लैक।\n*   **AirGlass:** टाउन्ड ग्लास, राउंडेड बेज़ल, व्हाइट/ब्लैक/ग्रे।\n*   **AirQube:** मैट ब्लैक मेटल, 2M साइज़। इसमें डिमिंग, लाइट ट्यूनिंग, कर्टेन, AC और सीन्स का सीधा कंट्रोल होता है।\n\nसरल स्मार्ट अपग्रेड के लिए Posh, और एडवांस्ड कंट्रोल के लिए AirQube बेहतर विकल्प है।",
+  "err": null,
+  "conv": "0c64dc2a-84d6-4ad3-8bcf-dff856617c8d"
+ },
+ {
+  "label": "choose-en",
+  "typed": "Which Whitelion panel series is best if I want dimming, curtains and AC control from the panel and clean walls?",
+  "sent": "Which Whitelion panel series is best if I want dimming, curtains and AC control from the panel and clean walls?\n\n[Hint: wlcoreidentity, Whitelion, AirCurtain curtains, smart touch panel]",
+  "answer": "For dimming, motorised curtains and AC control while keeping the wall clean, the **AirQube** series is the right choice.  \n- **Q04 Pro** (or the Z04 touch panel) fits the compact 2‑module (2M) standard, so you avoid a bulky switchboard.  \n- It supports up to 4 dimming groups and up to 3 curtain groups, letting you tune lights and open/close AirCurtain motorised curtains directly from the panel.  \n- AC can be added to the same scene logic through the AirHome Pro app, giving you full‑room control with a single, sleek panel.  \n\nIf you’d like a demo or more details, feel free to ask!",
+  "err": null,
+  "conv": "b9e61788-101c-46d3-8710-d539867960f1"
+ },
+ {
+  "label": "airglass-en",
+  "typed": "What colours does AirGlass come in?",
+  "sent": "What colours does AirGlass come in?\n\n[Hint: wlcoreidentity, AirGlass Series]",
+  "answer": "AirGlass is available in three colours: White, Black and Grey.",
+  "err": null,
+  "conv": "e657cf2c-218c-4239-af0c-f10bdb9edcb7"
+ }
+]
