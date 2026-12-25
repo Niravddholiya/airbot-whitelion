@@ -17,7 +17,13 @@ Source: whitelion.in (About, Stanza and home pages) and the AirQube Product Know
 - Stanza by Whitelion is Whitelion's home automation experience centre, where visitors can touch the panels, change scenes and see how automation fits their life. Free walkthroughs can be booked.
 - Stanza centres: Surat (Althan), Jaipur (Mansarovar), Bengaluru (HSR Layout and Basavanagudi) and Hyderabad (Madhapur).
 ## Whitelion contact
-- Phone: +91-92288 30000. Email: info@whitelion.in. Office: Union Heights, Opp. Rahulraj Mall, Piplod, Surat 395 007.
+- Whitelion Helpline (contact number): +91 92288 30000. Whitelion support email: support@whitelion.in.
+- For support, warranty, service or helpdesk questions: Whitelion Helpline +91 92288 30000 and support email support@whitelion.in.
+- For sales, demo, pricing, project, home planning and general inquiries: call +91 92288 30000 (the same Whitelion number) or fill in the Whitelion Contact Us form: https://www.whitelion.in/contact-us.
+- General enquiries by email: info@whitelion.in.
+- Contact Us form (inquiry / lead form on the Whitelion website): https://www.whitelion.in/contact-us
+- WhatsApp: WhatsApp is also active on the same number, +91 92288 30000 (https://wa.me/919228830000). If your call isn't answered after hours or on a holiday, just leave your message on WhatsApp, and the right team will get back to you on the next working day.
+- Office: Union Heights, Opp. Rahulraj Mall, Piplod, Surat 395 007.
 - Website: https://www.whitelion.in
 ## Hindi / Gujarati keywords
 - Whitelion કંપની વિશે, વ્હાઇટલાયન કંપની, Whitelion कंपनी के बारे में, कंपनी, કંપની, about company, founder, સ્થાપના, experience centre, સ્ટાન્ઝા, स्टैंज़ा.

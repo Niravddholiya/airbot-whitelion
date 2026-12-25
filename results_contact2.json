@@ -1,0 +1,106 @@
+[
+ {
+  "label": "support-en",
+  "typed": "How can I contact Whitelion support?",
+  "sent": "How can I contact Whitelion support?\n\n[Hint: wlcoreidentity, Whitelion]",
+  "answer": "For support, warranty, service, or helpdesk questions, you can reach the Whitelion team in a few ways:\n\n*   **Call:** +91 92288 30000\n*   **Email:** support@whitelion.in\n*   **WhatsApp:** +91 92288 30000 (https://wa.me/919228830000)\n\nIf you call after hours or on a holiday, you can leave a message on WhatsApp, and the right team will get back to you on the next working day. You can also speak directly to the team at our booth!",
+  "err": null,
+  "conv": "d3ef6838-bc77-4c4e-9a38-61d548c5497d"
+ },
+ {
+  "label": "helpline-en",
+  "typed": "What is the Whitelion helpline number and support email?",
+  "sent": "What is the Whitelion helpline number and support email?\n\n[Hint: wlcoreidentity, Whitelion]",
+  "answer": "Whitelion Helpline (contact number): +91 92288 30000  \nSupport email: support@whitelion.in",
+  "err": null,
+  "conv": "48460178-d139-4898-b052-e4db38c51012"
+ },
+ {
+  "label": "warranty-en",
+  "typed": "I have a warranty issue with my Q04 panel, whom should I contact?",
+  "sent": "I have a warranty issue with my Q04 panel, whom should I contact?\n\n[Hint: wlcoreidentity, smart touch panel, warranty]",
+  "answer": "For warranty support on your Q04 panel, please reach out to Whitelion’s Helpline at +91 92288 30000 or email support@whitelion.in. If you prefer, you can also send a message via WhatsApp at +91 92288 30000 (https://wa.me/919228830000). The Whitelion team will guide you through the warranty claim process.",
+  "err": null,
+  "conv": "9b9b0f46-d6f5-4478-8a98-254a224b1153"
+ },
+ {
+  "label": "support-hi",
+  "typed": "Whitelion सपोर्ट से कैसे संपर्क करें? हेल्पलाइन नंबर और ईमेल बताइए",
+  "sent": "Whitelion सपोर्ट से कैसे संपर्क करें? हेल्पलाइन नंबर और ईमेल बताइए\n\n[Hint: wlcoreidentity, Whitelion]",
+  "answer": "Whitelion सपोर्ट से संपर्क करने के लिए आप इन विवरणों का उपयोग कर सकते हैं:\n\n*   **हेल्पलाइन नंबर:** +91 92288 30000\n*   **सपोर्ट ईमेल:** support@whitelion.in\n\nयदि कॉल न लगे, तो आप वही नंबर (+91 92288 30000) पर WhatsApp मैसेज भी भेज सकते हैं।",
+  "err": null,
+  "conv": "921c23c5-ca5a-4454-9caf-3d60edbe9bfd"
+ },
+ {
+  "label": "support-gu",
+  "typed": "Whitelion સપોર્ટનો સંપર્ક કેવી રીતે કરવો? હેલ્પલાઇન નંબર અને ઇમેઇલ આપો",
+  "sent": "Whitelion સપોર્ટનો સંપર્ક કેવી રીતે કરવો? હેલ્પલાઇન નંબર અને ઇમેઇલ આપો\n\n[Hint: wlcoreidentity, Whitelion]",
+  "answer": "Whitelion હેલ્પલાઇન: +91 92288 30000  \nસપોર્ટ ઇમેઇલ: support@whitelion.in  \n\nWhatsApp પણ આ જ નંબર (+91 92288 30000) પર સક્રિય છે—જો કૉલ પછી સમય ન મળે તો WhatsApp પર મેસેજ છોડી શકો છો, અને ટીમ આગામી કાર્યદિવસમાં જવાબ આપશે.",
+  "err": null,
+  "conv": "b4d049b4-0ec2-4491-8e10-c36b0ee79738"
+ },
+ {
+  "label": "warranty-gu",
+  "typed": "મારા પેનલની વોરંટી માટે કોનો સંપર્ક કરવો?",
+  "sent": "મારા પેનલની વોરંટી માટે કોનો સંપર્ક કરવો?\n\n[Hint: wlcoreidentity, smart touch panel, warranty]",
+  "answer": "વોરંટી માટે Whitelion Helpline +91 92288 30000 પર સંપર્ક કરો અથવા support@whitelion.in ઇમેઇલ મોકલો. જો કૉલ સ્વીકાર ન થાય તો WhatsApp (https://wa.me/919228830000) પર સંદેશ છોડી દો.",
+  "err": null,
+  "conv": "a5f2a397-69b6-4770-90e4-6577fae9abed"
+ },
+ {
+  "label": "price-en",
+  "typed": "What is the price of AirQube? I want a quote.",
+  "sent": "What is the price of AirQube? I want a quote.\n\n[Hint: wlcoreidentity, AirQube, price]",
+  "answer": "Pricing depends on your specific rooms and setup, so I can’t quote a fixed price here. I recommend starting with the rooms that matter most to you.\n\nFor an accurate quote, please contact the Whitelion team:\n*   **Call/WhatsApp:** +91 92288 30000\n*   **Contact Form:** https://www.whitelion.in/contact-us\n\nYou can also speak with our team at the booth for a personalized home plan.",
+  "err": null,
+  "conv": "fd3ab616-2530-46db-ba75-51fd1ad5b212"
+ },
+ {
+  "label": "demo-en",
+  "typed": "I want to book a demo of Whitelion products",
+  "sent": "I want to book a demo of Whitelion products\n\n[Hint: wlcoreidentity, Whitelion, Whitelion products portfolio]",
+  "answer": "Sure! To arrange a demo of Whitelion’s smart‑home solutions, you can:\n\n- Call +91 92288 30000  \n- Fill in the contact form: https://www.whitelion.in/contact-us  \n- Or message us on WhatsApp at the same number (https://wa.me/919228830000) if you call after hours.\n\nOur team will get back to you to schedule a convenient demo.",
+  "err": null,
+  "conv": "02ad45c3-bba5-4455-aa49-403f5af539d3"
+ },
+ {
+  "label": "inquiry-hi",
+  "typed": "मुझे अपने घर के लिए स्मार्ट होम प्लानिंग और कीमत के बारे में पूछताछ करनी है, कैसे संपर्क करूं?",
+  "sent": "मुझे अपने घर के लिए स्मार्ट होम प्लानिंग और कीमत के बारे में पूछताछ करनी है, कैसे संपर्क करूं?\n\n[Hint: wlcoreidentity, price, planning home rooms, Whitelion company]",
+  "answer": "आपकी पूछताछ के लिए धन्यवाद!  \nकृपया Whitelion टीम से संपर्क करें:\n\n- फ़ोन / व्हाट्सएप: +91 92288 30000  \n- ई‑मेल (सपोर्ट): support@whitelion.in  \n- ऑनलाइन फ़ॉर्म: [https://www.whitelion.in/contact-us](https://www.whitelion.in/contact-us)\n\nहम आपके घर के लिए स्मार्ट होम प्लानिंग और कीमत के बारे में विस्तृत जानकारी देंगे। यदि आप तुरंत बात करना चाहें, तो उसी नंबर पर कॉल या व्हाट्सएप भेजें—हमें खुशी होगी आपकी सहायता करने में!",
+  "err": null,
+  "conv": "6cf4032c-a8df-4ae0-902a-97b22c6f7a98"
+ },
+ {
+  "label": "inquiry-gu",
+  "typed": "મારે ડેમો અને કિંમત માટે પૂછપરછ કરવી છે, Whitelion નો સંપર્ક કેવી રીતે કરું?",
+  "sent": "મારે ડેમો અને કિંમત માટે પૂછપરછ કરવી છે, Whitelion નો સંપર્ક કેવી રીતે કરું?\n\n[Hint: wlcoreidentity, Whitelion, price]",
+  "answer": "ડેમો અને કિંમત માટેની પૂછપરછ માટે તમે Whitelion ને +91 92288 30000 પર કૉલ કરી શકો છો અથવા આ લિંક પર Contact Us ફોર્મ ભરો: https://www.whitelion.in/contact-us\n\nજો કૉલ ન પડે, તો તમે એ જ નંબર પર WhatsApp (https://wa.me/919228830000) પર સંદેશ મોકલી શકો છો. કિંમત તમારા રૂમ અને સેટઅપ પર આધારિત હોય છે, તેથી ટીમ તમને યોગ્ય માર્ગદર્શન આપશે.",
+  "err": null,
+  "conv": "9f9684af-f7e1-48f3-bb47-4a1e4a2b5678"
+ },
+ {
+  "label": "whatis-en",
+  "typed": "What is AirQube?",
+  "sent": "What is AirQube?\n\n[Hint: wlcoreidentity, AirQube]",
+  "answer": "AirQube is Whitelion’s wireless smart‑home automation range. It lets you control lights, fans, curtains, scenes and other electrical loads using smart touch panels (Q04, Q08, Q04 Pro), smart controls (Z04), touchscreen panels (Z08, Z10), Zigbee gateways (G1, G1 Pro, AirGateway), sockets and accessories, AirDriver lighting drivers, AirBlaster IR controllers, AirSensor sensors, AirLock smart locks and AirCurtain motorised curtains—all managed through the AirHome Pro app.",
+  "err": null,
+  "conv": "4bd4bb8a-a66c-4f0e-9b2d-c7ca99650195"
+ },
+ {
+  "label": "whatsapp-en",
+  "typed": "Can I contact Whitelion on WhatsApp? What if nobody answers my call on a holiday?",
+  "sent": "Can I contact Whitelion on WhatsApp? What if nobody answers my call on a holiday?\n\n[Hint: wlcoreidentity, Whitelion]",
+  "answer": "Yes, you can reach Whitelion on WhatsApp. The same number used for calls – +91 92288 30000 – is active on WhatsApp (https://wa.me/919228830000). If you call and no one answers on a holiday or after hours, just leave a message on WhatsApp and the right team will get back to you on the next working day.",
+  "err": null,
+  "conv": "61ba73be-0488-4f33-b0a3-b8b57483eea2"
+ },
+ {
+  "label": "afterhours-hi",
+  "typed": "अगर रात में या छुट्टी के दिन कॉल नहीं उठे तो Whitelion से कैसे संपर्क करूं?",
+  "sent": "अगर रात में या छुट्टी के दिन कॉल नहीं उठे तो Whitelion से कैसे संपर्क करूं?\n\n[Hint: wlcoreidentity, Whitelion]",
+  "answer": "ऐसी स्थिति में आप व्हाट्सएप पर संदेश भेज सकते हैं। व्हाट्सएप नंबर भी वही है: +91 92288 30000।\n\nआप अपना संदेश वहां छोड़ दें, और अगले कार्यदिवस पर सही टीम आपसे संपर्क करेगी।",
+  "err": null,
+  "conv": "5dbe932a-0ebd-46b4-8d67-dd87e22150fd"
+ }
+]

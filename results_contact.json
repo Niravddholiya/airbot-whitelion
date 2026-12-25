@@ -1,0 +1,90 @@
+[
+ {
+  "label": "support-en",
+  "typed": "How can I contact Whitelion support?",
+  "sent": "How can I contact Whitelion support?\n\n[Hint: wlcoreidentity, Whitelion]",
+  "answer": "For support, warranty, or service questions, you can reach Whitelion by calling the Helpline at +91 92288 30000 or emailing support@whitelion.in. If you need a quote, demo, or general inquiry, the same number works, or you can fill out the Contact Us form at https://www.whitelion.in/contact-us.",
+  "err": null,
+  "conv": "d989a379-735b-448e-911a-8e4da48b9860"
+ },
+ {
+  "label": "helpline-en",
+  "typed": "What is the Whitelion helpline number and support email?",
+  "sent": "What is the Whitelion helpline number and support email?\n\n[Hint: wlcoreidentity, Whitelion]",
+  "answer": "For support, warranty, or service questions, please contact the Whitelion Helpline at +91 92288 30000 or email support@whitelion.in.",
+  "err": null,
+  "conv": "31ea9b32-be99-42c8-b36d-350c7cfc2470"
+ },
+ {
+  "label": "warranty-en",
+  "typed": "I have a warranty issue with my Q04 panel, whom should I contact?",
+  "sent": "I have a warranty issue with my Q04 panel, whom should I contact?\n\n[Hint: wlcoreidentity, smart touch panel, warranty]",
+  "answer": "For warranty support, please call the Whitelion Helpline at **+91 92288 30000** and email **support@whitelion.in**.",
+  "err": null,
+  "conv": "ae1d7770-8087-4df7-aaa0-03885115e6c4"
+ },
+ {
+  "label": "support-hi",
+  "typed": "Whitelion सपोर्ट से कैसे संपर्क करें? हेल्पलाइन नंबर और ईमेल बताइए",
+  "sent": "Whitelion सपोर्ट से कैसे संपर्क करें? हेल्पलाइन नंबर और ईमेल बताइए\n\n[Hint: wlcoreidentity, Whitelion]",
+  "answer": "Whitelion सपोर्ट से संपर्क करने के लिए:\n\n- हेल्पलाइन नंबर: **+91 92288 30000**  \n- सपोर्ट ईमेल: **support@whitelion.in**",
+  "err": null,
+  "conv": "798c8cf5-3a3e-4f49-a42b-5b67b76b2c89"
+ },
+ {
+  "label": "support-gu",
+  "typed": "Whitelion સપોર્ટનો સંપર્ક કેવી રીતે કરવો? હેલ્પલાઇન નંબર અને ઇમેઇલ આપો",
+  "sent": "Whitelion સપોર્ટનો સંપર્ક કેવી રીતે કરવો? હેલ્પલાઇન નંબર અને ઇમેઇલ આપો\n\n[Hint: wlcoreidentity, Whitelion]",
+  "answer": "Whitelion સપોર્ટ માટે નીચેના સંપર્ક વિગતોનો ઉપયોગ કરો:\n\n*   **હેલ્પલાઇન નંબર:** +91 92288 30000\n*   **સપોર્ટ ઇમેઇલ:** support@whitelion.in\n\nતમે કોઈપણ સમયે આ નંબર પર કૉલ કરી શકો છો અથવા ઇમેઇલ મોકલી શકો છો.",
+  "err": null,
+  "conv": "e5e71005-2930-4ec7-a3ee-de2e5360e29c"
+ },
+ {
+  "label": "warranty-gu",
+  "typed": "મારા પેનલની વોરંટી માટે કોનો સંપર્ક કરવો?",
+  "sent": "મારા પેનલની વોરંટી માટે કોનો સંપર્ક કરવો?\n\n[Hint: wlcoreidentity, smart touch panel, warranty]",
+  "answer": "વોરંટી સંબંધિત સહાય માટે તમે Whitelion હેલ્પલાઇન +91 92288 30000 પર કૉલ કરી શકો છો, અથવા support@whitelion.in પર ઇમેલ મોકલી શકો છો.",
+  "err": null,
+  "conv": "e47364b5-0851-4b8d-8899-31cd915e5c93"
+ },
+ {
+  "label": "price-en",
+  "typed": "What is the price of AirQube? I want a quote.",
+  "sent": "What is the price of AirQube? I want a quote.\n\n[Hint: wlcoreidentity, AirQube, price]",
+  "answer": "Pricing depends on the rooms and the setup you need. It’s best to start with the rooms that matter most and let the Whitelion team design a plan for you. You can get a quote by calling us at +91 92288 30000 or by filling out the Contact Us form here: https://www.whitelion.in/contact-us.",
+  "err": null,
+  "conv": "746cf808-d2be-4f53-8093-704d7b64e71d"
+ },
+ {
+  "label": "demo-en",
+  "typed": "I want to book a demo of Whitelion products",
+  "sent": "I want to book a demo of Whitelion products\n\n[Hint: wlcoreidentity, Whitelion, Whitelion products portfolio]",
+  "answer": "To book a demo, please call the Whitelion Helpline at +91 92288 30000 or fill in the Contact Us form at https://www.whitelion.in/contact-us. The team will reach out to schedule a time that works for you.",
+  "err": null,
+  "conv": "77959336-0e3e-4529-9383-f787d15361f2"
+ },
+ {
+  "label": "inquiry-hi",
+  "typed": "मुझे अपने घर के लिए स्मार्ट होम प्लानिंग और कीमत के बारे में पूछताछ करनी है, कैसे संपर्क करूं?",
+  "sent": "मुझे अपने घर के लिए स्मार्ट होम प्लानिंग और कीमत के बारे में पूछताछ करनी है, कैसे संपर्क करूं?\n\n[Hint: wlcoreidentity, price, planning home rooms, Whitelion company]",
+  "answer": "स्मार्ट होम प्लानिंग और कीमत के लिए आप Whitelion टीम से संपर्क कर सकते हैं:\n\n- फ़ोन: +91 92288 30000  \n- ऑनलाइन फ़ॉर्म: https://www.whitelion.in/contact-us  \n\nकॉल या फ़ॉर्म भरें, टीम आपके घर के कमरों के अनुसार योजना बनाकर विवरण देगी।",
+  "err": null,
+  "conv": "2cb427c7-b329-4ad8-b7bb-f7b35da0c9aa"
+ },
+ {
+  "label": "inquiry-gu",
+  "typed": "મારે ડેમો અને કિંમત માટે પૂછપરછ કરવી છે, Whitelion નો સંપર્ક કેવી રીતે કરું?",
+  "sent": "મારે ડેમો અને કિંમત માટે પૂછપરછ કરવી છે, Whitelion નો સંપર્ક કેવી રીતે કરું?\n\n[Hint: wlcoreidentity, Whitelion, price]",
+  "answer": "[Spoken reply: Gujarati]  \nડેમો અને કિંમત માટે Whitelion સાથે સંપર્ક કરવા માટે, કૃપા કરીને +91 92288 30000 પર ફોન કરો અથવા https://www.whitelion.in/contact-us પર ફોર્મ ભરો. બંને રીતે Whitelion ટીમ તમને ઝડપથી જવાબ આપશે.",
+  "err": null,
+  "conv": "63d5df78-28da-479e-987b-903750434e10"
+ },
+ {
+  "label": "whatis-en",
+  "typed": "What is AirQube?",
+  "sent": "What is AirQube?\n\n[Hint: wlcoreidentity, AirQube]",
+  "answer": "AirQube is Whitelion’s wireless smart home automation system. It lets you control lights, fans, curtains, and other electrical loads using smart panels, sensors, and the AirHome Pro app. It’s designed to make everyday routines easier by putting more control in less space.",
+  "err": null,
+  "conv": "10a84c25-cf56-49cd-9fdb-3cb21ae68cf8"
+ }
+]

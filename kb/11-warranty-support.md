@@ -20,4 +20,10 @@ Source: AirQube Product Knowledge booklet, page 15.
 - Air Remote
 - Knob
 
-The booklet does not give warranty terms, claim process or support contact details. For warranty or support questions not answered here, contact Whitelion support at info@whitelion.in or speak to the Whitelion team at the booth.
+## Whitelion support and warranty help
+- For warranty claims, support, service or helpdesk questions, contact Whitelion support.
+- Whitelion Helpline (contact number): +91 92288 30000. Whitelion support email: support@whitelion.in.
+- Whitelion support contact / helpline number: +91 92288 30000. Support email ID: support@whitelion.in. WhatsApp: +91 92288 30000 (https://wa.me/919228830000).
+- WhatsApp support: WhatsApp is also active on the same number, +91 92288 30000 (https://wa.me/919228830000). If your call isn't answered after hours or on a holiday, just leave your message on WhatsApp, and the right team will get back to you on the next working day.
+- You can also speak to the Whitelion team at the booth.
+- Whitelion સપોર્ટ, વોરંટી, હેલ્પલાઇન; Whitelion सपोर्ट, वारंटी, हेल्पलाइन; support, warranty, helpline, customer care, service.

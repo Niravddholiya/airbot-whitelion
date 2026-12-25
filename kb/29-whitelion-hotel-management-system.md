@@ -19,6 +19,8 @@ Source: Whitelion hospitality deck "Smart Living for Modern Hospitality".
 - 2 mm toughened glass (Black, Gold), Polycarbonate (Grey, Gold, also Black) and Aluminium finish (Brass, Aluminium); customisable hotel logo, room numbers, service indicators and bell switch.
 ## Who it is for
 - Hotel owners (energy savings, fewer guest complaints), builders and developers (smart rooms as a differentiator, AC and DC wiring options, central monitoring), architects and designers (finishes that fit the interior scheme).
-- Next step: start with a live demo and one sample room. Contact +91 92288 30000 or info@whitelion.in.
+- Next step: start with a live demo and one sample room. Call +91 92288 30000 or fill in the Whitelion Contact Us form: https://www.whitelion.in/contact-us
+- Whitelion support email: support@whitelion.in. Whitelion Helpline: +91 92288 30000.
+- WhatsApp: WhatsApp is also active on the same number, +91 92288 30000 (https://wa.me/919228830000). If your call isn't answered after hours or on a holiday, just leave your message on WhatsApp, and the right team will get back to you on the next working day.
 ## Hindi / Gujarati keywords
 - હોટેલ, होटल, hotel, hospitality, હોસ્પિટાલિટી, resort, રિસોર્ટ.
