@@ -15,7 +15,7 @@
     }
 
     # Team login, admin panel, My bots portal and private bot proxy (wl-access service)
-    @access path /auth /auth/* /portal /portal/* /admin /admin/* /join/* /bot-api/*
+    @access path /auth /auth/* /portal /portal/* /admin /admin/* /join/* /bot-api/* /kb-api/*
     handle @access {
         reverse_proxy 127.0.0.1:8790 {
             flush_interval -1

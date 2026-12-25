@@ -319,7 +319,7 @@ def page(title, body, extra_head='', body_class=''):
             '<meta name="theme-color" content="#222321"><title>%s</title><link rel="icon" href="/logo.png">'
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:wght@600;700&display=swap">'
-            '<link rel="stylesheet" href="/auth/assets/access.css?v=3">%s</head><body class="%s">%s</body></html>') % (esc(title), extra_head, body_class, body)
+            '<link rel="stylesheet" href="/auth/assets/access.css?v=5">%s</head><body class="%s">%s</body></html>') % (esc(title), extra_head, body_class, body)
 
 def topbar(p, title, links=''):
     who = ''
@@ -396,8 +396,8 @@ def portal_page(p):
     chips = ''.join('<span class="chip%s">%s%s</span>' % (' pend' if g['status'] == 'pending' else '', esc(g['name']), ' · pending' if g['status'] == 'pending' else '') for g in groups)
     links = '<a class="lnk" href="/admin">Access panel</a>' if is_admin(p) else ''
     body = '''%s<main class="wrap"><section class="hello"><h1>Hi %s</h1><p class="sub">These are the Whitelion bots you can use.</p>
-<div class="chips">%s</div></section>%s<section class="bot-list">%s</section></main>''' % (
-        topbar(p, 'My bots', links), esc(p['name'].split(' ')[0] if p['name'] else ''), chips, note, cards or '<p class="empty">No bots yet.</p>')
+<div class="chips">%s</div></section>%s<section class="bot-list">%s</section>%s</main>''' % (
+        topbar(p, 'My bots', links), esc(p['name'].split(' ')[0] if p['name'] else ''), chips, note, cards or '<p class="empty">No bots yet.</p>', kb_section(p))
     return page('My bots · Whitelion', body)
 
 def chat_js():
@@ -542,6 +542,21 @@ class H(BaseHTTPRequestHandler):
                 return self.redirect('/auth/login', [self.cookie('wl_sess', '', 0)])
             mm = re.fullmatch(r'/auth/(microsoft|google)/(start|callback)', path)
             if mm: return self.oauth(mm.group(1), mm.group(2))
+            if path.startswith('/kb-api/'): return self.kb_api(path, m)
+            if path in ('/portal/knowledge', '/portal/knowledge/'):
+                p, _ = self.session()
+                if not p: return self.redirect('/auth/login?next=/portal/knowledge')
+                eb = editable_bots(p)
+                if len(eb) == 1: return self.redirect('/portal/knowledge/' + eb[0]['slug'])
+                return self.send(200, knowledge_index_page(p))
+            mm = re.fullmatch(r'/portal/knowledge/([a-z0-9\-]{2,40})/?', path)
+            if mm:
+                p, csrf = self.session()
+                if not p: return self.redirect('/auth/login?next=' + urllib.parse.quote(path))
+                bot = one('select * from bots where slug=?', (mm.group(1),))
+                if not bot or not is_editor(p, bot) or not bot_datasets(bot):
+                    return self.send(403, page('No access', '<main class="center"><div class="card"><h1>No access</h1><p class="sub">You are not a knowledge editor for this bot. Ask Whitelion to add you.</p><a class="btn-primary" href="/portal">Back to My bots</a></div></main>', body_class='bg'))
+                return self.send(200, knowledge_page(p, bot, csrf))
             if path in ('/portal', '/portal/'):
                 p, _ = self.session()
                 if not p: return self.redirect('/auth/login?next=/portal')
@@ -720,6 +735,111 @@ class H(BaseHTTPRequestHandler):
         finally:
             conn.close()
 
+    # ---- knowledge editor API
+    def kb_api(self, path, m):
+        mm = re.fullmatch(r'/kb-api/([a-z0-9\-]{2,40})/(docs|log|upload|text|doc/([0-9a-f\-]{36})/([0-9a-f\-]{36})/(text|status|delete|replace))', path)
+        if not mm: return self.json(404, {'error': 'Not found'})
+        p, csrf = self.session()
+        if not p: return self.json(401, {'error': 'Please sign in.'})
+        bot = one('select * from bots where slug=?', (mm.group(1),))
+        if not bot or not is_editor(p, bot):
+            log('[kb] denied', contact(p), mm.group(1))
+            return self.json(403, {'error': 'You are not a knowledge editor for this bot.'})
+        if not DATASET_KEY: return self.json(503, {'error': 'The knowledge API key is not set up on the server.'})
+        if not rate_ok('kb:%d' % p['id'], 120, 60): return self.json(429, {'error': 'Too many requests. Please wait a moment.'})
+        if m != 'GET' and (not self.same_origin() or not hmac.compare_digest(self.headers.get('X-WL-CSRF') or '', csrf or '')):
+            return self.json(403, {'error': 'Session check failed. Reload the page.'})
+        dsets = bot_datasets(bot)
+        if not dsets: return self.json(400, {'error': 'This bot has no knowledge base linked yet.'})
+        act = mm.group(2)
+        if act == 'docs' and m == 'GET':
+            docs, errors = kb_docs(bot)
+            return self.json(200, {'docs': docs, 'errors': errors})
+        if act == 'log' and m == 'GET': return self.json(200, {'rows': kb_log_rows(bot['id'], 200)})
+        if m != 'POST': return self.json(405, {'error': 'Method not allowed'})
+        if act == 'upload': return self.kb_upload(p, bot, dsets, None, None)
+        if act == 'text': return self.kb_text(p, bot, dsets)
+        ds, doc, op = mm.group(3), mm.group(4), mm.group(5)
+        if ds not in dsets or not UUID_RE.fullmatch(doc): return self.json(403, {'error': 'That document is not in this bot\'s knowledge base.'})
+        name = kb_doc_name(ds, doc)
+        if name is None: return self.json(404, {'error': 'Document not found.'})
+        if op == 'text':
+            t = kb_doc_text(ds, doc)
+            if t is None: return self.json(502, {'error': 'Could not load the document text.'})
+            return self.json(200, dict(t, name=name))
+        if op == 'replace': return self.kb_upload(p, bot, dsets, ds, doc, name)
+        if op == 'status':
+            en = bool(self.jbody().get('enabled'))
+            st, j = dify_ds('PATCH', '/datasets/%s/documents/status/%s' % (ds, 'enable' if en else 'disable'), {'document_ids': [doc]})
+            if st != 200: return self.json(502, {'error': dify_err(j, 'Dify did not change the status')})
+            kb_log(p, bot, ds, doc, 'enabled' if en else 'disabled', name)
+            return self.json(200, {'ok': True})
+        if op == 'delete':
+            st, j = dify_ds('DELETE', '/datasets/%s/documents/%s' % (ds, doc))
+            if st not in (200, 204): return self.json(502, {'error': dify_err(j, 'Dify did not delete the document')})
+            ex('delete from kb_texts where doc_id=?', (doc,))
+            kb_log(p, bot, ds, doc, 'deleted', name)
+            return self.json(200, {'ok': True})
+        return self.json(404, {'error': 'Not found'})
+
+    def kb_upload(self, p, bot, dsets, ds, doc, old_name=None):
+        fields, files = parse_multipart(self.headers.get('Content-Type') or '', self._raw)
+        ds = ds or fields.get('dataset') or dsets[0]
+        if ds not in dsets: return self.json(403, {'error': 'That knowledge base is not linked to this bot.'})
+        f = files.get('file')
+        if not f: return self.json(400, {'error': 'Choose a file to upload.'})
+        fname = clean_name(f[0].replace('\\', '/').rsplit('/', 1)[-1]) or 'document'
+        ext, err = check_file(fname, f[1])
+        if err: return self.json(413 if 'MB' in err else 400, {'error': err})
+        sett = ds_settings(ds)
+        size = len(f[1])
+        if doc:
+            payload = {'process_rule': sett['process_rule']}
+            body, ct = build_multipart({'data': json.dumps(payload)}, fname, f[1], KB_EXT[ext])
+            st, j = dify_ds('POST', '/datasets/%s/documents/%s/update-by-file' % (ds, doc), body, ct, timeout=180)
+        else:
+            payload = {'indexing_technique': sett['indexing_technique'], 'doc_form': sett['doc_form'], 'process_rule': sett['process_rule']}
+            body, ct = build_multipart({'data': json.dumps(payload)}, fname, f[1], KB_EXT[ext])
+            st, j = dify_ds('POST', '/datasets/%s/document/create-by-file' % ds, body, ct, timeout=180)
+        del body, files, f
+        self._raw = b''
+        if st not in (200, 201): return self.json(502, {'error': dify_err(j, 'Dify did not accept the file')})
+        d = j.get('document') or {}
+        did = d.get('id') or doc
+        ex('delete from kb_texts where doc_id=?', (did,))
+        kb_log(p, bot, ds, did, 'replaced file' if doc else 'uploaded', fname, ('was %s, ' % old_name if doc and old_name and old_name != fname else '') + '%d KB' % max(1, size // 1024))
+        return self.json(200, {'ok': True, 'id': did, 'name': fname})
+
+    def kb_text(self, p, bot, dsets):
+        try: d = json.loads(self.body(limit=2_500_000) or b'{}')
+        except Exception: return self.json(400, {'error': 'Bad request'})
+        ds = d.get('dataset') or dsets[0]
+        if ds not in dsets: return self.json(403, {'error': 'That knowledge base is not linked to this bot.'})
+        name = clean_name(d.get('name'))
+        text = str(d.get('text') or '').replace('\r\n', '\n')
+        if not name: return self.json(400, {'error': 'Add a document name.'})
+        if not text.strip(): return self.json(400, {'error': 'The document is empty.'})
+        if len(text.encode()) > 2_000_000: return self.json(413, {'error': 'The text is too long (2 MB limit). Upload it as a file instead.'})
+        if not re.search(r'\.(md|markdown|txt)$', name, re.I): name += '.md'
+        sett = ds_settings(ds)
+        doc = d.get('doc_id') or ''
+        if doc:
+            if not UUID_RE.fullmatch(doc): return self.json(400, {'error': 'Bad document id'})
+            old = kb_doc_name(ds, doc)
+            if old is None: return self.json(404, {'error': 'Document not found.'})
+            st, j = dify_ds('POST', '/datasets/%s/documents/%s/update-by-text' % (ds, doc), {'name': name, 'text': text, 'process_rule': sett['process_rule']}, timeout=120)
+            action = 'edited'
+        else:
+            old = None
+            st, j = dify_ds('POST', '/datasets/%s/document/create-by-text' % ds, {'name': name, 'text': text, 'indexing_technique': sett['indexing_technique'],
+                                                                            'doc_form': sett['doc_form'], 'process_rule': sett['process_rule']}, timeout=120)
+            action = 'created'
+        if st not in (200, 201): return self.json(502, {'error': dify_err(j, 'Dify did not save the document')})
+        did = (j.get('document') or {}).get('id') or doc
+        ex('insert or replace into kb_texts values(?,?,?,?,?,?)', (did, ds, name, text, now(), p['id']))
+        kb_log(p, bot, ds, did, action, name, ('renamed from %s, ' % old if old and old != name else '') + '%d words' % len(text.split()))
+        return self.json(200, {'ok': True, 'id': did, 'name': name})
+
     # ---- admin
     def admin(self, path, m):
         p, csrf = self.session()
@@ -730,10 +850,11 @@ class H(BaseHTTPRequestHandler):
             if path.startswith('/admin/api/'): return self.json(403, {'error': 'Admins only.'})
             return self.send(403, page('Admins only', '<main class="center"><div class="card"><h1>Admins only</h1><p class="sub">This page is for Whitelion admins.</p><a class="btn-primary" href="/portal">My bots</a></div></main>', body_class='bg'))
         if path in ('/admin', '/admin/'):
-            body = topbar(p, 'Access panel', '<a class="lnk" href="/portal">My bots</a>') + '<main class="wrap admin" id="app"><p class="empty">Loading…</p></main><div id="modal" class="modal" hidden></div><div id="toast" class="toast" hidden></div><script src="/admin/assets/qrcode.js"></script><script src="/admin/assets/admin.js?v=3"></script>'
+            body = topbar(p, 'Access panel', '<a class="lnk" href="/portal">My bots</a>') + '<main class="wrap admin" id="app"><p class="empty">Loading…</p></main><div id="modal" class="modal" hidden></div><div id="toast" class="toast" hidden></div><script src="/admin/assets/qrcode.js"></script><script src="/admin/assets/admin.js?v=4"></script>'
             return self.send(200, page('Access panel · Whitelion', body, '<meta name="csrf" content="%s">' % csrf))
         action = path[len('/admin/api/'):]
         if m == 'GET' and action == 'state': return self.json(200, self.admin_state())
+        if m == 'GET' and action == 'kblog': return self.json(200, {'rows': kb_log_rows(None, 500)})
         if m != 'POST': return self.json(405, {'error': 'method'})
         if not self.same_origin() or not hmac.compare_digest(self.headers.get('X-WL-CSRF') or '', csrf):
             return self.json(403, {'error': 'Session check failed. Reload the page.'})
@@ -757,11 +878,15 @@ class H(BaseHTTPRequestHandler):
         for g in groups:
             g['bot_ids'] = [r['bot_id'] for r in bg if r['group_id'] == g['id']]
             g['members'] = sum(1 for r in mem if r['group_id'] == g['id'] and r['status'] == 'active')
-        bots = q('select id,slug,name,description,dify_app_id,api_key,visibility,enabled,public_url,starters,intro,created_at from bots order by id')
+        bots = q('select id,slug,name,description,dify_app_id,api_key,visibility,enabled,public_url,starters,intro,created_at,dataset_ids from bots order by id')
+        eds = q('select * from bot_editors')
         for b in bots:
             k = b.pop('api_key') or ''
             b['key_hint'] = ('•••• ' + k[-4:]) if k else ''
             b['group_ids'] = [r['group_id'] for r in bg if r['bot_id'] == b['id']]
+            b['dataset_list'] = bot_datasets(b)
+            b['editor_person_ids'] = [r['person_id'] for r in eds if r['bot_id'] == b['id'] and r['person_id']]
+            b['editor_group_ids'] = [r['group_id'] for r in eds if r['bot_id'] == b['id'] and r['group_id']]
         invites = q('select i.*, g.name group_name from invites i join groups_ g on g.id=i.group_id order by i.created_at desc')
         base = self.origin()
         for i in invites:
@@ -827,6 +952,15 @@ class H(BaseHTTPRequestHandler):
         name = str(d.get('name') or '').strip()[:60]
         slug = re.sub(r'[^a-z0-9\-]', '-', str(d.get('slug') or name).strip().lower()).strip('-')[:40]
         if not name or len(slug) < 2: return 'Add a bot name.'
+        ds_ids = None
+        if 'dataset_ids' in d:
+            ds_ids = [x for x in re.split(r'[\s,]+', str(d.get('dataset_ids') or '').strip().lower()) if x]
+            bad = [x for x in ds_ids if not UUID_RE.fullmatch(x)]
+            if bad: return 'Knowledge base IDs look like 0917b189-0b90-4b52-bbd6-80703448a07b. Check: %s' % bad[0][:40]
+            if ds_ids and not DATASET_KEY: return 'The knowledge API key is not set up on the server yet.'
+            for x in ds_ids:
+                st, _ = dify_ds('GET', '/datasets/%s' % x)
+                if st != 200: return 'Dify has no knowledge base with ID %s.' % x
         bid = int(d.get('id') or 0)
         o = one('select id from bots where slug=?', (slug,))
         if o and o['id'] != bid: return 'Another bot already uses this short name.'
@@ -843,6 +977,11 @@ class H(BaseHTTPRequestHandler):
         if 'group_ids' in d:
             ex('delete from bot_groups where bot_id=?', (bid,))
             for g in d.get('group_ids') or []: ex('insert or ignore into bot_groups values(?,?)', (bid, int(g)))
+        if ds_ids is not None: ex('update bots set dataset_ids=? where id=?', (','.join(ds_ids), bid))
+        if 'editor_person_ids' in d or 'editor_group_ids' in d:
+            ex('delete from bot_editors where bot_id=?', (bid,))
+            for x in d.get('editor_person_ids') or []: ex('insert or ignore into bot_editors(bot_id, person_id) values(?,?)', (bid, int(x)))
+            for x in d.get('editor_group_ids') or []: ex('insert or ignore into bot_editors(bot_id, group_id) values(?,?)', (bid, int(x)))
         return {'id': bid}
     def a_bot_test(self, d, actor):
         b = one('select * from bots where id=?', (int(d.get('id') or 0),))
@@ -874,8 +1013,207 @@ class H(BaseHTTPRequestHandler):
     def a_invite_revoke(self, d, actor):
         ex('update invites set revoked=1 where id=?', (int(d.get('id') or 0),))
 
+# ---------------------------------------------------------------- knowledge editor (per-bot Dify dataset editing)
+DATASET_KEY = E('DIFY_DATASET_API_KEY', '')
+KB_EXT = {'pdf': 'application/pdf', 'docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+          'md': 'text/markdown', 'markdown': 'text/markdown', 'txt': 'text/plain'}
+KB_TEXT_EXT = ('md', 'markdown', 'txt')
+KB_MAX = 15 * 1024 * 1024
+DEFAULT_RULE = {'mode': 'custom', 'rules': {'pre_processing_rules': [{'id': 'remove_extra_spaces', 'enabled': True}, {'id': 'remove_urls_emails', 'enabled': False}],
+                                            'segmentation': {'separator': '\n\n', 'max_tokens': 1000, 'chunk_overlap': 50}}}
+UUID_RE = re.compile(r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
+_ds_cache = {}
+SC = '</' + 'script>'
+
+KB_SCHEMA = '''
+create table if not exists bot_editors(bot_id integer not null references bots(id) on delete cascade,
+  person_id integer references people(id) on delete cascade, group_id integer references groups_(id) on delete cascade);
+create unique index if not exists bot_editors_u on bot_editors(bot_id, ifnull(person_id, 0), ifnull(group_id, 0));
+create table if not exists kb_texts(doc_id text primary key, dataset_id text, name text, text text, updated_at integer, updated_by integer);
+create table if not exists kb_log(id integer primary key, ts integer, person_id integer, who_name text, who_contact text, bot_id integer,
+  bot_name text, dataset_id text, doc_id text, action text, doc_name text, detail text);
+'''
+
+def kb_init():
+    with WLOCK:
+        db().executescript(KB_SCHEMA)
+        cols = [r['name'] for r in q('pragma table_info(bots)')]
+        if 'dataset_ids' not in cols: db().execute("alter table bots add column dataset_ids text default ''")
+        if E('AIRBOT_DATASET_ID'):
+            db().execute("update bots set dataset_ids=? where slug='airbot' and ifnull(dataset_ids,'')=''", (E('AIRBOT_DATASET_ID'),))
+
+def bot_datasets(bot): return [x for x in re.split(r'[\s,]+', (bot or {}).get('dataset_ids') or '') if UUID_RE.fullmatch(x)]
+
+def is_editor(p, bot):
+    if not p or not bot: return False
+    if is_admin(p): return True
+    if p['status'] != 'active': return False
+    return bool(one('''select 1 from bot_editors e where e.bot_id=? and (e.person_id=? or e.group_id in
+        (select group_id from memberships where person_id=? and status='active')) limit 1''', (bot['id'], p['id'], p['id'])))
+
+def editable_bots(p):
+    if not p: return []
+    return [b for b in q('select * from bots order by name') if bot_datasets(b) and is_editor(p, b)]
+
+def contact(p): return p.get('email') or ('+' + p['mobile'] if p.get('mobile') else '')
+
+def kb_log(p, bot, ds, doc_id, action, doc_name, detail=''):
+    ex('insert into kb_log(ts,person_id,who_name,who_contact,bot_id,bot_name,dataset_id,doc_id,action,doc_name,detail) values(?,?,?,?,?,?,?,?,?,?,?)',
+       (now(), p['id'], p['name'], contact(p), bot['id'], bot['name'], ds, doc_id or '', action, (doc_name or '')[:200], str(detail)[:300]))
+
+def kb_log_rows(bot_id=None, limit=300):
+    rows = q('select * from kb_log %s order by id desc limit %d' % ('where bot_id=?' if bot_id else '', int(limit)), (bot_id,) if bot_id else ())
+    for r in rows: r['when'] = ist_date(r['ts'], True)
+    return rows
+
+def dify_ds(method, path, body=None, ctype='application/json', timeout=60):
+    """Dify Knowledge API with the server-side dataset key. Returns (status, json)."""
+    conn = http.client.HTTPConnection(_dify.hostname, _dify.port or 80, timeout=timeout)
+    hdrs = {'Authorization': 'Bearer ' + DATASET_KEY, 'Accept': 'application/json'}
+    if body is not None:
+        if isinstance(body, (dict, list)): body = json.dumps(body).encode()
+        hdrs['Content-Type'] = ctype; hdrs['Content-Length'] = str(len(body))
+    try:
+        conn.request(method, _dify.path + path, body=body, headers=hdrs)
+        r = conn.getresponse(); raw = r.read()
+        try: return r.status, json.loads(raw or b'{}')
+        except Exception: return r.status, {'message': raw[:200].decode('utf-8', 'replace')}
+    except Exception as e:
+        return 599, {'message': 'Could not reach Dify (%s)' % type(e).__name__}
+    finally: conn.close()
+
+def ds_settings(ds):
+    """Indexing settings to reuse for new documents: same technique, form and segmentation as the dataset's existing docs."""
+    c = _ds_cache.get(ds)
+    if c and c[0] > now(): return c[1]
+    st, j = dify_ds('GET', '/datasets/%s' % ds)
+    out = {'indexing_technique': (j.get('indexing_technique') if st == 200 else None) or 'economy',
+           'doc_form': (j.get('doc_form') if st == 200 else None) or 'text_model', 'process_rule': DEFAULT_RULE, 'name': j.get('name') if st == 200 else ''}
+    st, dl = dify_ds('GET', '/datasets/%s/documents?page=1&limit=5' % ds)
+    for d in (dl.get('data') or []) if st == 200 else []:
+        st2, dj = dify_ds('GET', '/datasets/%s/documents/%s?metadata=without' % (ds, d['id']))
+        r = dj.get('dataset_process_rule') if st2 == 200 else None
+        if r and r.get('rules'):
+            out['process_rule'] = {'mode': r.get('mode') or 'custom', 'rules': {k: v for k, v in r['rules'].items() if v is not None}}
+            break
+    _ds_cache[ds] = (now() + 600, out)
+    return out
+
+def dify_err(j, fallback):
+    m = (j or {}).get('message') or (j or {}).get('code') or ''
+    return (fallback + (': ' + str(m)[:160] if m else '')).strip()
+
+def kb_docs(bot):
+    out, errors = [], []
+    for ds in bot_datasets(bot):
+        page = 1
+        while page <= 20:
+            st, j = dify_ds('GET', '/datasets/%s/documents?page=%d&limit=100' % (ds, page))
+            if st != 200:
+                errors.append(dify_err(j, 'Could not list knowledge base %s' % ds[:8])); break
+            for d in j.get('data') or []:
+                info = (d.get('data_source_detail_dict') or {}).get('upload_file') or {}
+                ext = (info.get('extension') or (d['name'].rsplit('.', 1)[-1] if '.' in d['name'] else '')).lower()
+                last = one('select ts, who_name, action from kb_log where doc_id=? order by id desc limit 1', (d['id'],))
+                upd = max(int(d.get('created_at') or 0), int(last['ts']) if last else 0)
+                out.append({'id': d['id'], 'dataset': ds, 'name': d['name'], 'words': d.get('word_count') or 0, 'enabled': bool(d.get('enabled')),
+                            'status': d.get('display_status') or d.get('indexing_status'), 'indexing': d.get('indexing_status'), 'error': d.get('error'),
+                            'updated': ist_date(upd, True), 'updated_ts': upd, 'by': (last['who_name'] if last else ''),
+                            'editable': ext in KB_TEXT_EXT, 'ext': ext})
+            if not j.get('has_more'): break
+            page += 1
+    out.sort(key=lambda x: -x['updated_ts'])
+    return out, errors
+
+def kb_doc_text(ds, doc):
+    saved = one('select * from kb_texts where doc_id=?', (doc,))
+    if saved: return {'text': saved['text'], 'source': 'saved'}
+    segs, page = [], 1
+    while page <= 50:
+        st, j = dify_ds('GET', '/datasets/%s/documents/%s/segments?page=%d&limit=100' % (ds, doc, page))
+        if st != 200: return None
+        segs += j.get('data') or []
+        if not j.get('has_more'): break
+        page += 1
+    segs.sort(key=lambda s: s.get('position') or 0)
+    return {'text': '\n\n'.join((s.get('content') or '').strip() for s in segs), 'source': 'indexed'}
+
+def kb_doc_name(ds, doc):
+    st, j = dify_ds('GET', '/datasets/%s/documents/%s?metadata=without' % (ds, doc))
+    return (j.get('name') if st == 200 else None)
+
+def clean_name(n):
+    n = re.sub(r'[\x00-\x1f"\\/<>:|?*]+', ' ', str(n or '')).strip()
+    n = re.sub(r'\s+', ' ', n)
+    return n[:120]
+
+def parse_multipart(ctype, body):
+    m = re.search(r'boundary="?([^";]+)"?', ctype or '')
+    if not m: return {}, {}
+    b = b'--' + m.group(1).encode()
+    fields, files = {}, {}
+    pos = body.find(b)
+    while pos >= 0:
+        start = pos + len(b)
+        if body[start:start + 2] == b'--': break
+        start += 2
+        nxt = body.find(b'\r\n' + b, start)
+        if nxt < 0: break
+        he = body.find(b'\r\n\r\n', start, nxt)
+        if he < 0: break
+        hdr = body[start:he].decode('utf-8', 'replace')
+        dn = re.search(r'\bname="([^"]*)"', hdr); fn = re.search(r'filename="([^"]*)"', hdr)
+        if dn:
+            if fn: files[dn.group(1)] = (fn.group(1), body[he + 4:nxt])
+            else: fields[dn.group(1)] = body[he + 4:nxt].decode('utf-8', 'replace')
+        pos = nxt + 2
+    return fields, files
+
+def build_multipart(fields, fname, fdata, fctype):
+    bd = '----wlkb' + secrets.token_hex(12)
+    head = b''.join(('--%s\r\nContent-Disposition: form-data; name="%s"\r\n\r\n%s\r\n' % (bd, k, v)).encode() for k, v in fields.items())
+    head += ('--%s\r\nContent-Disposition: form-data; name="file"; filename="%s"\r\nContent-Type: %s\r\n\r\n' % (bd, fname.replace('"', ''), fctype)).encode()
+    return head + fdata + ('\r\n--%s--\r\n' % bd).encode(), 'multipart/form-data; boundary=' + bd
+
+def check_file(fname, data):
+    ext = fname.rsplit('.', 1)[-1].lower() if '.' in fname else ''
+    if ext not in KB_EXT: return None, 'Only PDF, DOCX, MD and TXT files can be uploaded.'
+    if not data: return None, 'The file is empty.'
+    if len(data) > KB_MAX: return None, 'Files can be up to 15 MB.'
+    if ext == 'pdf' and not data[:1024].lstrip().startswith(b'%PDF'): return None, 'This file does not look like a PDF.'
+    if ext == 'docx' and not data.startswith(b'PK'): return None, 'This file does not look like a Word (.docx) file.'
+    if ext in KB_TEXT_EXT:
+        try: data.decode('utf-8')
+        except UnicodeDecodeError: return None, 'Text files must be saved as UTF-8.'
+    return ext, None
+
+def knowledge_index_page(p):
+    bots = editable_bots(p)
+    cards = ''.join(('<a class="bot-card" href="/portal/knowledge/%s"><span class="bot-ic">%s</span><span class="bot-txt"><strong>%s</strong>'
+                     '<span>Add, edit or remove what this bot knows</span></span><span class="pill priv">Editor</span></a>') % (esc(b['slug']), esc(initials(b['name'])), esc(b['name'])) for b in bots)
+    body = '%s<main class="wrap"><section class="hello"><h1>Update knowledge</h1><p class="sub">Bots whose knowledge you can update.</p></section><section class="bot-list">%s</section></main>' % (
+        topbar(p, 'Update knowledge', '<a class="lnk" href="/portal">My bots</a>'), cards or '<p class="empty">You are not a knowledge editor for any bot yet.</p>')
+    return page('Update knowledge · Whitelion', body)
+
+def knowledge_page(p, bot, csrf):
+    dsets = bot_datasets(bot)
+    cfg = {'slug': bot['slug'], 'name': bot['name'], 'datasets': [{'id': d, 'name': ds_settings(d).get('name') or d[:8]} for d in dsets],
+           'admin': is_admin(p), 'maxMb': KB_MAX // (1024 * 1024)}
+    links = '<a class="lnk" href="/admin">Access panel</a>' if is_admin(p) else '<a class="lnk" href="/portal">My bots</a>'
+    body = (topbar(p, 'Update knowledge', links) + '<main class="wrap kb" id="kb"><p class="empty">Loading…</p></main><div id="modal" class="modal" hidden></div>'
+            '<div id="toast" class="toast" hidden></div><script>window.WL_KB=%s;' % json.dumps(cfg).replace('</', '<\\/') + SC + '<script src="/portal/assets/kb.js?v=2">' + SC)
+    return page('Update knowledge · %s' % bot['name'], body, '<meta name="csrf" content="%s">' % csrf)
+
+def kb_section(p):
+    bots = editable_bots(p)
+    if not bots: return ''
+    cards = ''.join(('<a class="bot-card" href="/portal/knowledge/%s"><span class="bot-ic kb-ic">KB</span><span class="bot-txt"><strong>%s</strong>'
+                     '<span>Update what this bot knows</span></span><span class="pill priv">Editor</span></a>') % (esc(b['slug']), esc(b['name'])) for b in bots)
+    return '<section class="hello" style="margin-top:22px"><h2>Update knowledge</h2><p class="sub">You are a knowledge editor for these bots.</p></section><section class="bot-list">%s</section>' % cards
+
 def main():
     init_db()
+    kb_init()
     host, port = LISTEN.rsplit(':', 1)
     srv = ThreadingHTTPServer((host, int(port)), H)
     srv.daemon_threads = True

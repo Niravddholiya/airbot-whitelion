@@ -13,12 +13,13 @@ function pill(p){if(p.status==='removed')return'<span class="pill bad">Removed</
 var METHOD={'email-otp':'Email code','mobile-otp':'Mobile code',microsoft:'Microsoft 365',google:'Google','added-by-admin':'Added by admin',seed:'Owner'};
 function render(){
  var pend=S.people.filter(isPending).length;
- var tabs=[['people','People',pend],['groups','Groups'],['bots','Bots'],['invites','Invite links']];
+ var tabs=[['people','People',pend],['groups','Groups'],['bots','Bots'],['invites','Invite links'],['kblog','Knowledge log']];
  var h='<div class="tabs" role="tablist">'+tabs.map(function(t){return'<button type="button" data-tab="'+t[0]+'" class="'+(TAB===t[0]?'on':'')+'">'+t[1]+(t[2]?'<span class="badge">'+t[2]+'</span>':'')+'</button>'}).join('')+'</div>';
- h+=({people:people,groups:groups,bots:bots,invites:invites}[TAB]||people)();
+ h+=({people:people,groups:groups,bots:bots,invites:invites,kblog:kblog}[TAB]||people)();
  app.innerHTML=h;
  app.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){TAB=b.dataset.tab;location.hash=TAB;FILTER='';render()}});
  app.querySelectorAll('[data-act]').forEach(function(b){b.onclick=function(){handlers[b.dataset.act](b.dataset.id?+b.dataset.id:null,b)}});
+ var kf=document.getElementById('kbf');if(kf)kf.onchange=function(){KBF=kf.value;render()};
  var fi=document.getElementById('filter');if(fi){fi.oninput=function(){FILTER=fi.value;var pos=fi.selectionStart;render();var n=document.getElementById('filter');n.focus();n.setSelectionRange(pos,pos)}}
 }
 function personCard(p){
@@ -43,8 +44,15 @@ function groups(){
 function bots(){
  return'<div class="bar"><span class="meta" style="flex:1">Each bot is a Dify app. Its API key stays on the server.</span><button class="btn-primary" data-act="newBot">Add bot</button></div><div class="list">'+
  S.bots.map(function(b){return'<div class="item"><div class="item-h"><span class="av" style="border-radius:12px;background:#75513F">'+esc(b.name.slice(0,2).toUpperCase())+'</span><div class="item-b"><strong>'+esc(b.name)+'</strong><div class="meta">'+esc(b.description||'')+'</div><div class="meta">Link: '+esc(b.visibility==='public'&&b.public_url?S.origin+b.public_url:S.origin+'/portal/chat/'+b.slug)+' · key '+esc(b.key_hint||'not set')+'</div><div class="chips">'+
- (b.visibility==='public'?'<span class="chip">Everyone</span>':(b.group_ids.map(function(g){return'<span class="chip">'+esc(gname(g))+'</span>'}).join('')||'<span class="meta">No groups yet, so nobody can use it</span>'))+'</div></div>'+
- (b.enabled?(b.visibility==='public'?'<span class="pill pub">Public</span>':'<span class="pill priv">Private</span>'):'<span class="pill mut">Off</span>')+'</div><div class="acts"><button class="btn" data-act="editBot" data-id="'+b.id+'">Edit</button><button class="btn" data-act="testBot" data-id="'+b.id+'">Test connection</button>'+(b.slug==='airbot'?'':'<button class="btn danger" data-act="delBot" data-id="'+b.id+'">Delete</button>')+'</div></div>'}).join('')+'</div>'}
+ (b.visibility==='public'?'<span class="chip">Everyone</span>':(b.group_ids.map(function(g){return'<span class="chip">'+esc(gname(g))+'</span>'}).join('')||'<span class="meta">No groups yet, so nobody can use it</span>'))+'</div>'+kbInfo(b)+'</div>'+
+ (b.enabled?(b.visibility==='public'?'<span class="pill pub">Public</span>':'<span class="pill priv">Private</span>'):'<span class="pill mut">Off</span>')+'</div><div class="acts"><button class="btn" data-act="editBot" data-id="'+b.id+'">Edit</button><button class="btn" data-act="testBot" data-id="'+b.id+'">Test connection</button>'+(b.dataset_list.length?'<a class="btn" href="/portal/knowledge/'+esc(b.slug)+'">Update knowledge</a>':'')+(b.slug==='airbot'?'':'<button class="btn danger" data-act="delBot" data-id="'+b.id+'">Delete</button>')+'</div></div>'}).join('')+'</div>'}
+var KBL=null,KBF='';
+var KBACT={uploaded:'Uploaded',created:'Created','edited':'Edited','replaced file':'Replaced file',enabled:'Turned on',disabled:'Turned off',deleted:'Deleted'};
+function kbRow(r,showBot){return'<div class="item"><div class="item-h"><span class="av">'+esc((r.who_name||'?').split(' ').map(function(x){return x[0]}).slice(0,2).join('').toUpperCase())+'</span><div class="item-b"><strong>'+esc(KBACT[r.action]||r.action)+': '+esc(r.doc_name)+'</strong><div class="meta">'+esc(r.who_name)+' · '+esc(r.who_contact)+'</div><div class="meta">'+esc(r.when)+(showBot?' · '+esc(r.bot_name):'')+(r.detail?' · '+esc(r.detail):'')+'</div></div><span class="pill '+(r.action==='deleted'?'bad':r.action==='disabled'?'mut':'priv')+'">'+esc(KBACT[r.action]||r.action)+'</span></div></div>'}
+function kblog(){if(!KBL){api('kblog').then(function(j){KBL=j.rows;render()}).catch(function(e){toast(e.message)});return'<p class="empty">Loading…</p>'}
+ var names=[];KBL.forEach(function(r){if(names.indexOf(r.bot_name)<0)names.push(r.bot_name)});
+ var rows=KBL.filter(function(r){return!KBF||r.bot_name===KBF});
+ return'<div class="bar"><select id="kbf" aria-label="Filter by bot"><option value="">All bots</option>'+names.map(function(n){return'<option'+(n===KBF?' selected':'')+'>'+esc(n)+'</option>'}).join('')+'</select><button class="btn" data-act="kbReload">Refresh</button></div><div class="list">'+(rows.map(function(r){return kbRow(r,true)}).join('')||'<p class="empty">No knowledge changes yet.</p>')+'</div>'}
 var STATE={active:['pub','Active'],expired:['mut','Expired'],revoked:['bad','Revoked'],full:['mut','Full']};
 function invites(){
  return'<div class="bar"><span class="meta" style="flex:1">Anyone who signs in through a link joins its group.</span><button class="btn-primary" data-act="newInvite">New invite link</button></div><div class="list">'+
@@ -66,15 +74,22 @@ function personForm(p){p=p||{groups:[]};
 function groupForm(g){g=g||{bot_ids:[]};var priv=S.bots.filter(function(b){return b.visibility!=='public'});
  sheet(g.id?'Edit group':'New group','<label class="lbl">Group name</label><input name="name" value="'+esc(g.name||'')+'" maxlength="60"><label class="lbl">Description (optional)</label><input name="description" value="'+esc(g.description||'')+'"><label class="lbl">Private bots this group can use</label>'+(priv.length?checks('b',priv,g.bot_ids):'<p class="hint">No private bots yet. Add one in the Bots tab.</p>'),
  async function(f){await act('group',{id:g.id,name:v(f,'name'),description:v(f,'description'),bot_ids:vals(f,'b')})})}
-function botForm(b){b=b||{visibility:'private',enabled:1,group_ids:[],starters:'[]'};var st=[];try{st=JSON.parse(b.starters||'[]')}catch(e){}
+function kbInfo(b){var ed=b.editor_person_ids.map(function(id){var p=S.people.find(function(x){return x.id===id});return'<span class="chip">'+esc(p?p.name:'?')+'</span>'}).concat(b.editor_group_ids.map(function(g){return'<span class="chip">'+esc(gname(g))+' (group)</span>'})).join('');
+ return'<div class="meta" style="margin-top:8px"><strong>Knowledge:</strong> '+(b.dataset_list.length?b.dataset_list.length+' knowledge base'+(b.dataset_list.length>1?'s':'')+' linked':'not linked')+'</div><div class="chips">'+(ed||'<span class="meta">Editors: admin only</span>')+'</div>'}
+function botForm(b){b=b||{visibility:'private',enabled:1,group_ids:[],starters:'[]',dataset_list:[],editor_person_ids:[],editor_group_ids:[]};var st=[];try{st=JSON.parse(b.starters||'[]')}catch(e){}
  sheet(b.id?'Edit bot':'Add bot','<label class="lbl">Bot name</label><input name="name" value="'+esc(b.name||'')+'" maxlength="60" placeholder="e.g. R&D Firmware Bot"><label class="lbl">Short name for the link</label><input name="slug" value="'+esc(b.slug||'')+'" placeholder="e.g. rnd-firmware"'+(b.slug==='airbot'?' readonly':'')+'>'+
  '<label class="lbl">Description</label><input name="description" value="'+esc(b.description||'')+'"><label class="lbl">Dify app ID (optional)</label><input name="dify_app_id" value="'+esc(b.dify_app_id||'')+'">'+
  '<label class="lbl">Dify API key</label><input name="api_key" autocomplete="off" placeholder="'+(b.key_hint?'Saved ('+esc(b.key_hint)+'). Leave empty to keep it':'app-…')+'"><p class="hint">In Dify: open the app → API Access → API Key. It is stored on the server only.</p>'+
  '<label class="lbl">Who can use it</label><select name="visibility"><option value="private"'+(b.visibility!=='public'?' selected':'')+'>Private: only the groups below, after sign-in</option><option value="public"'+(b.visibility==='public'?' selected':'')+'>Public: anyone, no sign-in</option></select>'+
  '<label class="lbl">Groups (for private bots)</label>'+checks('g',S.groups,b.group_ids)+
  '<label class="lbl">Suggested questions (one per line, optional)</label><textarea name="starters">'+esc(st.join('\n'))+'</textarea>'+
- '<label class="lbl">Status</label><select name="enabled"><option value="1"'+(b.enabled?' selected':'')+'>On</option><option value="0"'+(!b.enabled?' selected':'')+'>Off</option></select>',
- async function(f){await act('bot',{id:b.id,name:v(f,'name'),slug:v(f,'slug'),description:v(f,'description'),dify_app_id:v(f,'dify_app_id'),api_key:v(f,'api_key'),visibility:v(f,'visibility'),enabled:v(f,'enabled')==='1',group_ids:vals(f,'g'),starters:v(f,'starters').split('\n'),public_url:b.public_url||''})})}
+ '<label class="lbl">Status</label><select name="enabled"><option value="1"'+(b.enabled?' selected':'')+'>On</option><option value="0"'+(!b.enabled?' selected':'')+'>Off</option></select>'+
+ '<h3 id="kbSettings" style="margin:22px 0 4px">Knowledge editing</h3><p class="hint">Editors can add, edit, turn off and delete documents in this bot\'s knowledge base. You can always edit every bot.</p>'+
+ '<label class="lbl">Dify knowledge base ID(s)</label><textarea name="dataset_ids" rows="2" placeholder="e.g. 0917b189-0b90-4b52-bbd6-80703448a07b (one per line)">'+esc((b.dataset_list||[]).join('\n'))+'</textarea><p class="hint">In Dify: Knowledge → open the knowledge base → the ID is in the page address.</p>'+
+ '<label class="lbl">Knowledge editors: people</label><input id="epFilter" placeholder="Search people" style="min-height:40px;margin-bottom:6px">'+checks('ep',S.people.filter(function(p){return p.status!=='removed'&&!p.admin}),b.editor_person_ids||[])+
+ '<label class="lbl">Knowledge editors: whole groups</label>'+checks('eg',S.groups,b.editor_group_ids||[]),
+ async function(f){await act('bot',{id:b.id,name:v(f,'name'),slug:v(f,'slug'),description:v(f,'description'),dify_app_id:v(f,'dify_app_id'),api_key:v(f,'api_key'),visibility:v(f,'visibility'),enabled:v(f,'enabled')==='1',group_ids:vals(f,'g'),starters:v(f,'starters').split('\n'),public_url:b.public_url||'',dataset_ids:v(f,'dataset_ids'),editor_person_ids:vals(f,'ep'),editor_group_ids:vals(f,'eg')})});
+ var ef=document.getElementById('epFilter');if(ef)ef.oninput=function(){var t=ef.value.toLowerCase();ef.nextElementSibling.querySelectorAll('label').forEach(function(l){l.hidden=t&&l.textContent.toLowerCase().indexOf(t)<0})}}
 function inviteForm(gid){var d=new Date(Date.now()+30*864e5),iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
  sheet('New invite link','<label class="lbl">Group</label><select name="group_id">'+S.groups.map(function(g){return'<option value="'+g.id+'"'+(g.id===gid?' selected':'')+'>'+esc(g.name)+'</option>'}).join('')+'</select>'+
  '<label class="lbl">Label (optional)</label><input name="label" placeholder="e.g. Surat electricians meet"><div class="row2"><div><label class="lbl">Expires on</label><input name="expires" type="date" value="'+iso+'"></div><div><label class="lbl">Max sign-ups</label><input name="max_uses" type="number" min="1" placeholder="No limit"></div></div>'+
@@ -87,6 +102,7 @@ function showQR(id){var i=inv(id);if(!i)return;var qr=qrcode(0,'M');qr.addData(i
 function copy(t){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(function(){toast('Link copied')})}else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Link copied')}catch(e){toast('Copy failed, long-press the link')}a.remove()}}
 function confirmDo(text,fn){sheet('Please confirm','<p>'+esc(text)+'</p>',fn,'Yes, continue')}
 var handlers={
+ kbReload:function(){KBL=null;render()},
  newPerson:function(){personForm()},editPerson:function(id){personForm(S.people.find(function(p){return p.id===id}))},
  approve:function(id){act('person/approve',{id:id},'Approved')},
  remove:function(id){var p=S.people.find(function(x){return x.id===id});confirmDo('Remove '+p.name+'? They will be signed out and lose access to all bots.',function(){return act('person/remove',{id:id},'Removed')})},
