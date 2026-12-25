@@ -23,6 +23,8 @@ Source: Whitelion AirHome Pro website page, Whitelion AirQube Brochure 2026, Whi
 ## Whole-home and room-by-room organisation
 - All-in-one control: every room, every device, every family member, wherever you are.
 - Rooms: see and control your home room by room, from a single room to your entire property.
+- Multi-floor homes: organise devices by floor as well as by room, so a duplex, villa or multi-storey home stays easy to manage from one app.
+- Fast auto-discovery: AirHome Pro quickly discovers nearby devices, so adding new devices to your home is simple.
 - Whole-home coverage, and built to grow: expand your smart home as your lifestyle and needs change.
 - Weather is shown in the app, and the Q04 Pro panel has a time and weather display.
 
@@ -36,6 +38,8 @@ Source: Whitelion AirHome Pro website page, Whitelion AirQube Brochure 2026, Whi
 - Set routines and automations once, and AirHome Pro takes care of the rest. Examples: 07:00 AM Morning Routine, 07:00 PM Evening Routine, Away Mode when you leave, 10:30 PM Night Routine.
 - Scheduling: schedule routines and the panels' backlight, for example curtains open at 06:30, evening lights at 19:00, and backlight dimmed at 22:30.
 - Geo-fencing: as you arrive home, lights, AC and ambience are ready for you.
+- Sunrise and sunset: run routines automatically at your local sunrise or sunset, for example curtains opening at sunrise and garden or porch lights coming on at sunset.
+- Weather, temperature and humidity: trigger routines based on the weather, temperature or humidity, so your home responds to the day outside and the comfort inside.
 - Sensors: AirSensor detects movement, presence and environmental changes to trigger smart actions, and supports Smart Scene Linkage. AirSensor categories include Motion, Presence, Window, Door, Temperature, Smoke, Gas and Vibration sensors.
 - AirCurtain supports scheduled automation.
 - Away Mode can be triggered from CarPlay when you leave in a rush.
@@ -45,10 +49,12 @@ Source: Whitelion AirHome Pro website page, Whitelion AirQube Brochure 2026, Whi
 - The AirDriver RGB + CW controller offers RGB and cool-warm white control, millions of colour combinations, and smooth dimming and scene control.
 - The Q04 Pro panel controls up to 4 dimming groups, and tuning for brightness, colour temperature and RGB.
 - AirRemote has brightness up/down and colour temperature up/down buttons.
+- Circadian lighting: with compatible tunable lighting, AirHome Pro can shift light automatically from warm to cool and back through the day, following your natural rhythm, for a brighter feel in the morning and a softer, warmer feel in the evening.
 
 ## Curtains, blinds and climate
 - The Q04 Pro panel controls up to 3 curtain groups: open, close and pause.
 - AirCurtain can be controlled by soft touch, schedule, voice, remote and the AirHome Pro app.
+- Percentage control: open or close curtains and blinds to any exact percentage, for example 50% for soft daylight or 100% fully open.
 - AirBlaster brings traditional appliances such as AC and TV into the connected home, with centralised control.
 - Geo-fencing can have the AC ready as you arrive.
 
@@ -56,6 +62,7 @@ Source: Whitelion AirHome Pro website page, Whitelion AirQube Brochure 2026, Whi
 - Family Sharing: family members can control the same home from their own phones.
 - User Management: manage multiple users of your home.
 - AirLock supports guest access, and you can share temporary access for family, guests and visitors.
+- Home roles: Owner, Admin and Member roles let you decide who can manage the home and who can simply use it, alongside guest access.
 
 ## Security, alerts and notifications
 - Smart locks: lock, unlock and share temporary access. AirLock unlocks with a key, passcode, fingerprint, NFC card or the AirHome Pro app.
@@ -63,6 +70,7 @@ Source: Whitelion AirHome Pro website page, Whitelion AirQube Brochure 2026, Whi
 - Notifications: calm, timely alerts when something changes, so you only hear about what matters.
 - AirSensor battery alerts tell you when a sensor battery needs attention.
 - Home Away scene: lights off and security active.
+- Arm and disarm security modes: Home, Away and Disarm modes for your sensors and alerts. Use Home mode when you are in, Away mode when everyone leaves, and Disarm when you want alerts paused.
 
 ## Voice assistants and Apple and Android integrations
 - Amazon Alexa, Google Home / Google Assistant, and Siri and Siri Shortcuts.
@@ -95,9 +103,12 @@ Source: Whitelion AirHome Pro website page, Whitelion AirQube Brochure 2026, Whi
 - What can the AirHome Pro app do? AirHome Pro controls, automates and monitors your whole AirQube home from one app: rooms, scenes, routines and schedules, geo-fencing, lighting dimming and colour, curtains, climate, smart locks, real-time status and notifications, family sharing and user management, remote access, widgets, Control Centre, Apple Watch, CarPlay, voice control and a 3D web version. It runs on Indian cloud servers.
 - Does AirHome Pro work with Alexa, Google Home and Siri? Yes. AirHome Pro works with Amazon Alexa, Google Home and Siri, and also with Apple Watch, Control Centre, CarPlay, HomeKit (with the G1 Pro gateway) and home screen widgets.
 - Do AirHome Pro scenes work if the internet goes off? Local scenes and automation run on the gateway within the home, so supported local controls and automation continue to work without internet. Remote app access needs internet.
+- Can I set curtains to a percentage, or use sunrise and sunset automations in AirHome Pro? Yes. AirHome Pro can open or close curtains and blinds to any exact percentage, and can run routines at local sunrise or sunset, or based on weather, temperature or humidity.
+- Does AirHome Pro have security modes and home roles? Yes. AirHome Pro has Home, Away and Disarm security modes for sensors and alerts, and Owner, Admin and Member home roles alongside guest access.
+- Does AirHome Pro support circadian lighting and multi-floor homes? Yes. AirHome Pro supports circadian lighting that shifts compatible tunable lights from warm to cool through the day, and lets you organise a multi-floor home by floor and room.
 - Does AirHome Pro run on Indian servers? Yes. Both AirHome and AirHome Pro run on Indian cloud servers.
 
 ## Hindi / Gujarati keywords
-- AirHome Pro app features, functionalities, scenes, automation, routines, geo-fencing, gateway, Zigbee, Matter, dimming, curtains, AC, smart lock, notifications, family sharing, Alexa, Google Home, Siri, HomeKit, Apple Watch, CarPlay, widgets, Indian cloud servers.
+- AirHome Pro app features, functionalities, scenes, automation, routines, geo-fencing, gateway, Zigbee, Matter, dimming, circadian lighting, curtains, curtain percentage, AC, smart lock, arm disarm security modes, sunrise sunset, weather, home roles, multi-floor, notifications, family sharing, Alexa, Google Home, Siri, HomeKit, Apple Watch, CarPlay, widgets, Indian cloud servers.
 - एयरहोम प्रो ऐप, सीन, ऑटोमेशन, जियो-फेंसिंग, गेटवे, पर्दे, स्मार्ट लॉक, भारतीय क्लाउड सर्वर।
 - એરહોમ પ્રો એપ, સીન, ઓટોમેશન, જીઓ-ફેન્સિંગ, ગેટવે, પડદા, સ્માર્ટ લૉક, ભારતીય ક્લાઉડ સર્વર.
