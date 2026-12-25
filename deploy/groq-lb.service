@@ -1,0 +1,17 @@
+[Unit]
+Description=AirBot Groq model load-balancing proxy (round-robin + 429 failover)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/groq-lb/groq_lb.py
+Environment=BIND=172.18.0.1 PORT=8787
+Restart=always
+RestartSec=3
+MemoryMax=80M
+DynamicUser=yes
+LogsDirectory=groq-lb
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

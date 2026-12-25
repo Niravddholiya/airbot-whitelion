@@ -1,0 +1,46 @@
+{
+    email nirav@whitelion.in
+}
+
+(airbot) {
+    encode gzip
+
+    # Dify Service API proxy: adds the app API key on the server side
+    handle_path /api-proxy/* {
+        rewrite * /v1{path}
+        reverse_proxy 127.0.0.1:8080 {
+            header_up Authorization "Bearer {env.DIFY_APP_API_KEY}"
+            flush_interval -1
+        }
+    }
+
+    # Team login, admin panel, My bots portal and private bot proxy (wl-access service)
+    @access path /auth /auth/* /portal /portal/* /admin /admin/* /join/* /bot-api/*
+    handle @access {
+        reverse_proxy 127.0.0.1:8790 {
+            flush_interval -1
+        }
+    }
+
+    # Custom chat frontend at the site root
+    @frontend path / /index.html /app.js /app.css /logo.png
+    handle @frontend {
+        root * /var/www/airbot
+        header Cache-Control "no-cache"
+        try_files {path} /index.html
+        file_server
+    }
+
+    # Dify itself (admin console and the /chat fallback page, with brand CSS injection)
+    handle {
+        reverse_proxy 127.0.0.1:8081
+    }
+}
+
+http://:80 {
+    import airbot
+}
+
+https://airbot.whitelion.in {
+    import airbot
+}

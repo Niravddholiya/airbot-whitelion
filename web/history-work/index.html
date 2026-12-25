@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#75513F">
+<meta name="description" content="AirBot by Whitelion: ask about Whitelion and the AirQube smart home range.">
+<title>AirBot by Whitelion</title>
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:wght@600;700&display=swap">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="app">
+  <header class="hdr">
+    <img class="hdr-logo" src="/logo.png" alt="Whitelion logo">
+    <h1 class="hdr-title">AirBot by Whitelion</h1>
+    <div class="hdr-actions">
+    <button id="historyBtn" class="btn-hdr btn-hist" type="button" aria-label="Previous chats" aria-haspopup="dialog" aria-controls="historyPanel" aria-expanded="false" title="Previous chats">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1M3.5 4.5V9H8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8v4.3l2.8 1.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Previous chats</span>
+    </button>
+    <button id="newChat" class="btn-hdr btn-new" type="button" aria-label="Start a new chat" title="New chat">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span>New chat</span>
+    </button>
+    </div>
+  </header>
+
+  <main id="main" class="main">
+    <!-- Start form -->
+    <section id="startView" class="start" aria-labelledby="startTitle">
+      <div class="card">
+        <img class="card-logo" src="/logo.png" alt="">
+        <h2 id="startTitle">Welcome to the Whitelion booth</h2>
+        <p class="card-sub">I'm AirBot by Whitelion. Please share your details to start chatting about AirQube.</p>
+        <form id="startForm" novalidate>
+          <label class="lbl" for="nameInput">Your name <span class="req" aria-hidden="true">*</span></label>
+          <input id="nameInput" name="name" type="text" autocomplete="name" maxlength="48" placeholder="Enter your name" required>
+          <p id="nameErr" class="err" role="alert" hidden>Please enter your name.</p>
+
+          <label class="lbl" for="phoneInput">Mobile number <span class="req" aria-hidden="true">*</span></label>
+          <input id="phoneInput" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="10-digit mobile number" required>
+          <p id="phoneErr" class="err" role="alert" hidden>Please enter a valid 10-digit Indian mobile number.</p>
+
+          <button class="btn-primary" type="submit">Start Chat</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Chat -->
+    <section id="chatView" class="chat" hidden aria-live="polite">
+      <div id="messages" class="messages"></div>
+    </section>
+  </main>
+
+  <footer id="composer" class="composer" hidden>
+    <div id="voiceStatus" class="voice-status" role="status" hidden></div>
+    <div class="composer-row">
+      <textarea id="textInput" rows="1" maxlength="1000" placeholder="Ask about AirQube..." aria-label="Your question"></textarea>
+      <button id="micBtn" class="round-btn mic" type="button" aria-label="Ask by voice" title="Ask by voice">
+        <svg class="ico-mic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 1 0-7 0v5A3.5 3.5 0 0 0 12 15Z" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="ico-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg>
+        <span class="spinner" aria-hidden="true"></span>
+      </button>
+      <button id="sendBtn" class="round-btn send" type="button" aria-label="Send" title="Send">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-4 16-4-6-8-2Z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </footer>
+</div>
+<div id="historyOverlay" class="hist-overlay" hidden></div>
+<aside id="historyPanel" class="hist-panel" role="dialog" aria-modal="true" aria-labelledby="historyTitle" hidden>
+  <div class="hist-head">
+    <h2 id="historyTitle">Previous chats</h2>
+    <button id="historyClose" class="hist-close" type="button" aria-label="Close previous chats">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <p class="hist-note">Chats from this device only.</p>
+  <div id="historyList" class="hist-list" aria-live="polite"></div>
+</aside>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="/app.js"></script>
+</body>
+</html>

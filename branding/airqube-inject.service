@@ -1,0 +1,15 @@
+[Unit]
+Description=AirQube brand CSS injector (nginx on 127.0.0.1:8081)
+After=network.target
+
+[Service]
+Type=forking
+PIDFile=/run/airqube-inject.pid
+ExecStartPre=/usr/sbin/nginx -t -c /etc/nginx/airqube-inject.conf
+ExecStart=/usr/sbin/nginx -c /etc/nginx/airqube-inject.conf
+ExecReload=/usr/sbin/nginx -s reload -c /etc/nginx/airqube-inject.conf
+ExecStop=/usr/sbin/nginx -s quit -c /etc/nginx/airqube-inject.conf
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

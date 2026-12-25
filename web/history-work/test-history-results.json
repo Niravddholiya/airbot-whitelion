@@ -1,0 +1,50 @@
+{
+  "form_visible_first": true,
+  "header_title": "AirBot by Whitelion",
+  "history_btn_visible": true,
+  "empty_state_text": "No previous chats yet.\n\nYour chats on this device will appear here.\n\nStart a new chat",
+  "localStorage_after_form": {
+    "user": "web-u-my1z7ato-3i0pd4u5",
+    "lead": "{\"name\":\"Test Visitor\",\"phone\":\"9876543210\"}"
+  },
+  "form_visible_after_reload": false,
+  "chat_visible_after_reload": true,
+  "initials_after_reload": null,
+  "localStorage_after_reload": {
+    "user": "web-u-my1z7ato-3i0pd4u5",
+    "lead": "{\"name\":\"Test Visitor\",\"phone\":\"9876543210\"}"
+  },
+  "history_count": 2,
+  "history_items": [
+    "How can I unlock the AirLock smart lock? | Today, 1:20 am",
+    "What is the warranty on AirQube products? | Today, 1:20 am"
+  ],
+  "older_selected": {
+    "title": "What is the warranty on AirQube products?",
+    "id": "529fcd93-97cb-49f4-ac4b-56e29a8568ac"
+  },
+  "opened_chat_text": "What is the warranty on AirQube products?\nTV\n\nHello Test Visitor!\n\n5‑year warranty: Q04, Q08, Q04 Pro, Q91, Q92\n1‑year warranty: Z04, Z08, Z10, G1, G1 Pro, Air Remote, Knob\n\nIf you need more details, feel free to ask!",
+  "opened_has_warranty_q": true,
+  "opened_has_airlock_q": false,
+  "panel_closed_after_select": true,
+  "chat_visible_after_select": true,
+  "followup_request_conversation_id": "529fcd93-97cb-49f4-ac4b-56e29a8568ac",
+  "followup_same_conversation": true,
+  "after_followup_text": "What is the warranty on AirQube products?\nTV\n\nHello Test Visitor!\n\n5‑year warranty: Q04, Q08, Q04 Pro, Q91, Q92\n1‑year warranty: Z04, Z08, Z10, G1, G1 Pro, Air Remote, Knob\n\nIf you need more details, feel free to ask!\n\nIs the warranty valid if I bought it online?\nTV\n\nHi Test Visitor! The warranty details I have don’t specify whether online purchases are treated differently. For a definitive answer, please contact Whitelion support at info@whitelion.in or speak with our team at the booth.",
+  "history_after_followup": [
+    "What is the warranty on AirQube products? | Today, 1:20 am · Current chat",
+    "How can I unlock the AirLock smart lock? | Today, 1:20 am"
+  ],
+  "other_device_history": "No previous chats yet.\n\nYour chats on this device will appear here.\n\nStart a new chat",
+  "other_device_read_first_device_chat_status": 404,
+  "other_device_delete_first_device_chat_status": 404,
+  "dify_mentions": 0,
+  "page_errors": [],
+  "api_requests": [
+    "GET /conversations",
+    "GET /messages",
+    "GET /parameters",
+    "POST /chat-messages"
+  ],
+  "user_id": "web-u-my1z7ato-3i0pd4u5"
+}

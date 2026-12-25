@@ -1,0 +1,23 @@
+[Unit]
+Description=Whitelion bot access (login, invite links, admin panel, private bot proxy)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+User=wlaccess
+Group=wlaccess
+EnvironmentFile=/etc/wl-access/env
+ExecStart=/usr/bin/python3 -u /opt/wl-access/app.py
+Restart=always
+RestartSec=3
+MemoryHigh=60M
+MemoryMax=90M
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/wl-access
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+
