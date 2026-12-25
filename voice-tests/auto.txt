@@ -1,0 +1,20 @@
+en1-en-IN-PrabhatNeural | det: English | What is AirCube and how many relays does Q08 have?
+en1-gtts | det: English | What is air cube and how many relays does Q08 have?
+gu1-gtts | det: Bengali | এর ক্যুব ক্যু 0 আধমাং কেটলা রিলে ছে?
+gu1-gu-IN-DhwaniNeural | det: Hindi | एर क्यूब मा केटला रिले छे।
+gu1-gu-IN-NiranjanNeural | det: Gujarati | એરકયોગમાં કેટલા રીલે છે
+gu2-gtts | det: Gujarati | એરકયુબ Q04 Pro અને Q08 માં શું ફરક છે?
+gu2-gu-IN-DhwaniNeural | det: Gujarati | એરક્યુબ્રો અને માં શું ફરક છે?
+gu2-gu-IN-NiranjanNeural | det: Gujarati | એરક્યુગ પ્રો અનેમાં શું ફરક છે?
+gu3-gtts | det: Hindi | शु एर क्यूब इंटरनेट अथवा वाई फाइव अगर काम करेशे?
+gu3-gu-IN-DhwaniNeural | det: Hindi | शू एरक्यूब इंटरनेट अथवा वाईफाई वगर काम करे छे
+gu3-gu-IN-NiranjanNeural | det: Hindi | शु एरक्यूब इंटरनेट अथवा वाईफाई वगर काम करे छे।
+hi1-gtts | det: Hindi | AirCube क्या है और Q08 में कितने रिले होते हैं?
+hi1-hi-IN-MadhurNeural | det: Hindi | AirCube क्या है और Q08 में कितने रिले होते हैं?
+hi1-hi-IN-SwaraNeural | det: Hindi | AirCube क्या है और Q08 में कितने रिले होते हैं?
+hi2-gtts | det: Hindi | AirQ Q04 Pro और Q08 में क्या अंतर है?
+hi2-hi-IN-MadhurNeural | det: Hindi | AirCube Q04 Pro और Q08 में क्या अंतर है?
+hi2-hi-IN-SwaraNeural | det: Hindi | AirCube Q04 Pro और Q08 में क्या अंतर है?
+hi3-gtts | det: Hindi | क्या AirCube इंटरनेट या वाई-फाई के बिना काम करता है?
+hi3-hi-IN-MadhurNeural | det: Hindi | क्या AirCube इंटरनेट या वाई-फाई के बिना काम करता है?
+hi3-hi-IN-SwaraNeural | det: Hindi | क्या AirCube इंटरनेट या Wi-Fi के बिना काम करता है?

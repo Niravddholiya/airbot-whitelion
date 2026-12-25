@@ -14,6 +14,11 @@
         }
     }
 
+    # Speech-to-text with language hint (airbot-stt service, Groq key stays on the server)
+    handle /stt {
+        reverse_proxy 127.0.0.1:8791
+    }
+
     # Team login, admin panel, My bots portal and private bot proxy (wl-access service)
     @access path /auth /auth/* /portal /portal/* /admin /admin/* /join/* /bot-api/* /kb-api/*
     handle @access {

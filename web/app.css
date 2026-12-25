@@ -133,4 +133,11 @@ body.hist-lock{overflow:hidden}
   .btn-hdr{padding:8px 14px;font-size:14px;min-height:40px}
 }
 
+/* Voice language selector */
+.voice-lang{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 2px 8px}
+.voice-lang-label{font-size:13px;font-weight:700;color:var(--muted);margin-right:2px}
+.lang-btn{background:#fff;color:var(--brown-dark);border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700;line-height:1.3;cursor:pointer;min-height:34px}
+.lang-btn[aria-checked="true"]{background:var(--brown);border-color:var(--brown);color:#fff}
+.lang-btn:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+
 [hidden]{display:none !important}

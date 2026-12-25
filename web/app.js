@@ -78,6 +78,10 @@
     var a = pick(parts[0]), b = parts.length > 1 ? pick(parts[parts.length - 1]) : '';
     return (a + b).toLocaleUpperCase();
   }
+  // Voice questions carry a hidden note telling the bot which language to answer in.
+  var LANG_NOTE = /\s*\[Voice language: (English|Hindi|Gujarati)\]\s*$/;
+  function stripLangNote(t) { return String(t == null ? '' : t).replace(LANG_NOTE, ''); }
+
   function addMessage(role, text) {
     var row = document.createElement('div');
     row.className = 'row ' + role;
@@ -87,7 +91,7 @@
     else { av.textContent = initials(state.lead && state.lead.name); av.setAttribute('aria-label', 'You'); }
     var bub = document.createElement('div');
     bub.className = 'bubble ' + role;
-    if (role === 'bot') bub.innerHTML = renderMarkdown(text); else bub.textContent = text;
+    if (role === 'bot') bub.innerHTML = renderMarkdown(text); else bub.textContent = stripLangNote(text);
     if (role === 'bot') { row.appendChild(av); row.appendChild(bub); } else { row.appendChild(bub); row.appendChild(av); }
     messages.appendChild(row);
     scrollDown();
@@ -229,7 +233,7 @@
       var b = document.createElement('button'); b.type = 'button'; b.className = 'hist-open';
       b.setAttribute('data-id', c.id);
       var t = document.createElement('span'); t.className = 'hist-title';
-      t.textContent = String(c.name || '').trim() || 'Chat';
+      t.textContent = stripLangNote(String(c.name || '')).trim() || 'Chat';
       var dt = document.createElement('span'); dt.className = 'hist-date';
       dt.textContent = fmtDate(c.updated_at || c.created_at) + (c.id === state.conversationId ? ' · Current chat' : '');
       b.appendChild(t); b.appendChild(dt);
@@ -312,7 +316,7 @@
       messages.innerHTML = '';
       showChat();
       msgs.forEach(function (m) {
-        if (m.query) addMessage('user', m.query);
+        if (m.query) addMessage('user', stripLangNote(m.query));
         if (m.answer) addMessage('bot', m.answer);
       });
       if (!msgs.length) addWelcome();
@@ -366,10 +370,11 @@
     return 'Sorry, I could not get an answer right now. Please try again, or ask the Whitelion team at the booth.';
   }
 
-  async function send(text) {
+  async function send(text, apiText) {
     text = String(text || '').trim();
     if (!text || state.busy || !state.lead) return;
     addMessage('user', text);
+    var queryText = apiText ? String(apiText) : text;
     $('textInput').value = ''; autoGrow();
     setBusy(true);
     var bub = addMessage('bot', '');
@@ -378,7 +383,7 @@
     try {
       var body = {
         inputs: { name: state.lead.name, phone: state.lead.phone },
-        query: text,
+        query: queryText,
         response_mode: 'streaming',
         user: state.userId,
         conversation_id: state.conversationId || ''
@@ -433,7 +438,47 @@
   });
 
   /* ---------- Voice (mic) ---------- */
-  var rec = { stream: null, ctx: null, src: null, proc: null, chunks: [], length: 0, active: false, timer: null };
+  var STORE_VLANG = 'wl_airbot_voice_lang';
+  var VLANGS = { auto: 1, en: 1, hi: 1, gu: 1 };
+  var VSTATUS = {
+    auto: 'Listening… tap to stop',
+    en: 'Listening in English… tap to stop',
+    hi: 'हिंदी में सुन रहा हूँ… रोकने के लिए टैप करें',
+    gu: 'ગુજરાતીમાં સાંભળી રહ્યું છે… રોકવા માટે ટૅપ કરો'
+  };
+  var rec = { stream: null, ctx: null, src: null, node: null, mute: null, chunks: [], length: 0, active: false, timer: null, lang: 'auto' };
+  var voiceLang = 'auto';
+
+  function loadVoiceLang() {
+    var ls = storage('localStorage');
+    var v = ls && ls.getItem(STORE_VLANG);
+    voiceLang = (v && VLANGS[v]) ? v : 'auto';
+    renderVoiceLang();
+  }
+  function renderVoiceLang() {
+    var btns = document.querySelectorAll('.lang-btn');
+    for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-checked', btns[i].getAttribute('data-lang') === voiceLang ? 'true' : 'false');
+  }
+  function setVoiceLang(v) {
+    if (!VLANGS[v]) return;
+    voiceLang = v;
+    var ls = storage('localStorage');
+    if (ls) try { ls.setItem(STORE_VLANG, v); } catch (e) {}
+    renderVoiceLang();
+  }
+  (function () {
+    var btns = document.querySelectorAll('.lang-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', function () { setVoiceLang(this.getAttribute('data-lang')); });
+    }
+    loadVoiceLang();
+  })();
+
+  function scriptLang(t) {
+    if (/[\u0A80-\u0AFF]/.test(t)) return 'gu';
+    if (/[\u0900-\u097F]/.test(t)) return 'hi';
+    return '';
+  }
 
   function micSupported() {
     return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && (window.AudioContext || window.webkitAudioContext));
@@ -445,34 +490,76 @@
     m.setAttribute('aria-label', s === 'recording' ? 'Stop recording' : 'Ask by voice');
   }
 
+  // iPhone Safari starts an AudioContext "suspended" unless it is created/resumed inside the tap.
+  // Create it synchronously in the click handler, before awaiting the microphone permission.
+  function unlockAudio() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try {
+      if (!rec.ctx || rec.ctx.state === 'closed') rec.ctx = new AC();
+      if (rec.ctx.state !== 'running' && rec.ctx.resume) { var p = rec.ctx.resume(); if (p && p.catch) p.catch(function () {}); }
+    } catch (e) { rec.ctx = null; }
+    return rec.ctx;
+  }
+
+  function pushSamples(d) {
+    if (!rec.active) return;
+    rec.chunks.push(new Float32Array(d));
+    rec.length += d.length;
+  }
+
+  var WORKLET_SRC = 'class AirBotRec extends AudioWorkletProcessor{process(inputs){var ch=inputs[0]&&inputs[0][0];if(ch&&ch.length){var c=new Float32Array(ch.length);c.set(ch);this.port.postMessage(c,[c.buffer]);}return true;}}registerProcessor("airbot-rec",AirBotRec);';
+
+  async function attachRecorder(ctx, src) {
+    var mute = ctx.createGain(); mute.gain.value = 0;
+    mute.connect(ctx.destination);
+    rec.mute = mute;
+    if (ctx.audioWorklet && window.AudioWorkletNode && window.Blob && window.URL && URL.createObjectURL) {
+      try {
+        if (!ctx.__wlWorklet) {
+          var url = URL.createObjectURL(new Blob([WORKLET_SRC], { type: 'application/javascript' }));
+          ctx.__wlWorklet = ctx.audioWorklet.addModule(url).then(function () { URL.revokeObjectURL(url); }, function (e) { ctx.__wlWorklet = null; URL.revokeObjectURL(url); throw e; });
+        }
+        await ctx.__wlWorklet;
+        var wn = new AudioWorkletNode(ctx, 'airbot-rec', { numberOfInputs: 1, numberOfOutputs: 1, channelCount: 1 });
+        wn.port.onmessage = function (ev) { pushSamples(ev.data); };
+        src.connect(wn); wn.connect(mute);
+        rec.node = wn;
+        return;
+      } catch (e) { /* fall back to ScriptProcessor */ }
+    }
+    var proc = ctx.createScriptProcessor(4096, 1, 1);
+    proc.onaudioprocess = function (ev) { pushSamples(ev.inputBuffer.getChannelData(0)); };
+    src.connect(proc); proc.connect(mute);
+    rec.node = proc;
+  }
+
   async function startRecording() {
     if (!window.isSecureContext) {
       toast('Voice needs the secure link: ' + SECURE_URL, 7000);
       return;
     }
     if (!micSupported()) { toast('Voice input is not supported in this browser. Please type your question.'); return; }
+    var ctx = unlockAudio();
+    var stream;
     try {
-      rec.stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } });
+      stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
     } catch (e) {
       toast('Microphone access was blocked. Please allow the microphone or type your question.', 6000);
       return;
     }
-    var AC = window.AudioContext || window.webkitAudioContext;
-    rec.ctx = new AC();
-    rec.src = rec.ctx.createMediaStreamSource(rec.stream);
-    rec.proc = rec.ctx.createScriptProcessor(4096, 1, 1);
+    if (!ctx || ctx.state === 'closed') ctx = unlockAudio();
+    if (!ctx) { stream.getTracks().forEach(function (t) { t.stop(); }); toast('Voice input is not supported in this browser. Please type your question.'); return; }
+    if (ctx.state !== 'running' && ctx.resume) { try { await ctx.resume(); } catch (e) {} }
+    rec.stream = stream;
+    rec.lang = voiceLang;
+    rec.src = ctx.createMediaStreamSource(stream);
     rec.chunks = []; rec.length = 0;
-    rec.proc.onaudioprocess = function (ev) {
-      if (!rec.active) return;
-      var d = ev.inputBuffer.getChannelData(0);
-      rec.chunks.push(new Float32Array(d));
-      rec.length += d.length;
-    };
-    var mute = rec.ctx.createGain(); mute.gain.value = 0;
-    rec.src.connect(rec.proc); rec.proc.connect(mute); mute.connect(rec.ctx.destination);
     rec.active = true;
+    await attachRecorder(ctx, rec.src);
+    if (ctx.state !== 'running' && ctx.resume) { try { await ctx.resume(); } catch (e) {} }
     setMicState('recording');
-    voiceStatus('Listening… tap to stop', 'rec');
+    voiceStatus(VSTATUS[rec.lang] || VSTATUS.auto, 'rec');
     rec.timer = setTimeout(function () { stopRecording(false); }, 30000);
   }
 
@@ -487,6 +574,7 @@
     for (var i = 0; i < samples.length; i++) { var s = Math.max(-1, Math.min(1, samples[i])); v.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7FFF, true); }
     return new Blob([buf], { type: 'audio/wav' });
   }
+  // Average groups of samples (simple low-pass) so downsampling does not add aliasing noise.
   function downsample(buffer, fromRate, toRate) {
     if (toRate >= fromRate) return buffer;
     var ratio = fromRate / toRate;
@@ -499,35 +587,84 @@
     }
     return out;
   }
+  // Bring quiet phone recordings up to a normal level. Returns the peak before normalising.
+  function normalize(buf) {
+    var peak = 0, i;
+    for (i = 0; i < buf.length; i++) { var a = Math.abs(buf[i]); if (a > peak) peak = a; }
+    if (peak > 0.003 && peak < 0.9) {
+      var g = 0.9 / peak;
+      for (i = 0; i < buf.length; i++) buf[i] *= g;
+    }
+    return peak;
+  }
+
+  function releaseRecording() {
+    try { if (rec.node) { if (rec.node.port) rec.node.port.onmessage = null; rec.node.onaudioprocess = null; rec.node.disconnect(); rec.src.disconnect(); if (rec.mute) rec.mute.disconnect(); } } catch (e) {}
+    try { if (rec.stream) rec.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+    rec.node = null; rec.src = null; rec.stream = null;
+  }
+
+  async function transcribe(wav, lang) {
+    var fd = new FormData();
+    fd.append('file', wav, 'voice.wav');
+    fd.append('language', lang || 'auto');
+    fd.append('user', state.userId);
+    var res;
+    try {
+      res = await fetch('/stt', { method: 'POST', body: fd });
+      if (res.status !== 404 && res.status !== 502 && res.status !== 503) {
+        var d = await res.json().catch(function () { return {}; });
+        if (!res.ok) { var err = new Error(d.message || ('HTTP ' + res.status)); err.status = res.status; throw err; }
+        return { text: String(d.text || '').trim(), language: d.language || '' };
+      }
+    } catch (e) {
+      if (e && e.status) throw e;
+    }
+    // Fallback: old path through Dify (no language hint).
+    var fd2 = new FormData();
+    fd2.append('file', wav, 'voice.wav');
+    fd2.append('user', state.userId);
+    var r2 = await fetch(API + '/audio-to-text', { method: 'POST', body: fd2 });
+    var d2 = await r2.json().catch(function () { return {}; });
+    if (!r2.ok) throw new Error(d2.message || ('HTTP ' + r2.status));
+    return { text: String(d2.text || '').trim(), language: '' };
+  }
 
   async function stopRecording(cancel) {
     if (!rec.active) return;
     rec.active = false;
     clearTimeout(rec.timer);
-    try { rec.proc.disconnect(); rec.src.disconnect(); } catch (e) {}
-    try { rec.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+    // Give the audio thread a moment to deliver the last buffers before tearing down.
+    if (!cancel) await new Promise(function (r) { setTimeout(r, 120); });
+    releaseRecording();
     var rate = rec.ctx ? rec.ctx.sampleRate : 48000;
-    try { if (rec.ctx) await rec.ctx.close(); } catch (e) {}
+    // Release the audio hardware after each recording (also lets iPhone return to normal audio mode).
+    try { if (rec.ctx && rec.ctx.state !== 'closed') { var cp = rec.ctx.close(); if (cp && cp.catch) cp.catch(function () {}); } } catch (e) {}
+    rec.ctx = null;
     setMicState('idle');
     if (cancel) { voiceStatus(''); return; }
     var all = new Float32Array(rec.length), off = 0;
     rec.chunks.forEach(function (c) { all.set(c, off); off += c.length; });
+    rec.chunks = [];
     if (all.length < rate * 0.4) { voiceStatus(''); toast('That was too short. Tap the mic and speak your question.'); return; }
-    var wav = encodeWav(downsample(all, rate, 16000), 16000);
+    var pcm = downsample(all, rate, 16000);
+    var peak = normalize(pcm);
+    if (peak < 0.003) { voiceStatus(''); toast('Sorry, I could not hear anything. Please check the microphone and try again.', 5000); return; }
+    var wav = encodeWav(pcm, 16000);
     setMicState('busy');
     voiceStatus('Converting your voice to text…');
     try {
-      var fd = new FormData();
-      fd.append('file', wav, 'voice.wav');
-      fd.append('user', state.userId);
-      var res = await fetch(API + '/audio-to-text', { method: 'POST', body: fd });
-      var data = await res.json().catch(function () { return {}; });
-      if (!res.ok) throw new Error(data.message || ('HTTP ' + res.status));
-      var text = String(data.text || '').trim();
-      if (!text) { toast('Sorry, I could not hear that clearly. Please try again or type your question.'); }
-      else { $('textInput').value = text; autoGrow(); send(text); }
+      var out = await transcribe(wav, rec.lang);
+      if (!out.text) { toast('Sorry, I could not hear that clearly. Please try again or type your question.'); }
+      else {
+        $('textInput').value = out.text; autoGrow();
+        var lang = rec.lang !== 'auto' ? rec.lang : out.language;
+        if (!lang || lang === 'auto') lang = scriptLang(out.text);
+        var note = { en: 'English', hi: 'Hindi', gu: 'Gujarati' }[lang];
+        send(out.text, note && lang !== 'en' ? out.text + '\n\n[Voice language: ' + note + ']' : out.text);
+      }
     } catch (e) {
-      toast('Voice input failed. Please type your question.');
+      toast(e && e.status === 429 ? 'Many visitors are using voice right now. Please try again in a few seconds.' : 'Voice input failed. Please type your question.');
     }
     setMicState('idle');
     voiceStatus('');
@@ -535,7 +672,9 @@
 
   $('micBtn').addEventListener('click', function () {
     if (state.busy || $('micBtn').classList.contains('busy')) return;
-    if (rec.active) stopRecording(false); else startRecording();
+    if (rec.active) { stopRecording(false); return; }
+    unlockAudio();
+    startRecording();
   });
 
   /* ---------- Init ---------- */

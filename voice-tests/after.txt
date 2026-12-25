@@ -1,0 +1,38 @@
+en1-en-IN-PrabhatNeural | auto: What is AirQube and how many relays does Q08 have? [ en ] | hint: What is AirQube and how many relays does Q08 have?
+en1-gtts | auto: What is AirQube and how many relays does Q08 have? [ en ] | hint: What is AirQube and how many relays does Q08 have?
+gu1-gtts | auto: AirQube Q08 માં કેટલા રેલે છે? [ gu ] | hint: AirQube Q08 માં કેટલા રેલે છે?
+gu1-gu-IN-DhwaniNeural | auto: AirQube માં કેટલા રીલે છે. [ gu ] | hint: AirQube માં કેટલા રીલે છે.
+gu1-gu-IN-NiranjanNeural | auto: AirQube માં કેટલા રીલે છે. [ gu ] | hint: AirQube માં કેટલા રીલે છે.
+gu2-gtts | auto: AirQube Q04 Pro અને Q08 માં શું ફરક છે? [ gu ] | hint: AirQube Q04 Pro અને Q08 માં શું ફરક છે?
+gu2-gu-IN-DhwaniNeural | auto: AirQube Pro અનકે માં શું ફરક છે? [ gu ] | hint: AirQube Pro અનકે માં શું ફરક છે?
+gu2-gu-IN-NiranjanNeural | auto: AirQube Pro અને માં શું ફરક છે? [ gu ] | hint: AirQube Pro અને માં શું ફરક છે?
+gu3-gtts | auto: શુ એર્ક્યુબ ઇન્ટરનેટ અથવા વાઈ ફાય વગર કામ કરે છે? [ gu ] | hint: શુ એર્ક્યુબ ઇન્ટરનેટ અથવા વાઈ ફાય વગર કામ કરે છે?
+gu3-gu-IN-DhwaniNeural | auto: શું AirQube ઇન્ટરનેટ અથવા વાઈફાઈ વગર કામ કરે છે? [ gu ] | hint: શું AirQube ઇન્ટરનેટ અથવા વાઈફાઈ વગર કામ કરે છે?
+gu3-gu-IN-NiranjanNeural | auto: શું AirQube ઇન્ટરનેટ અથવા વાઈફાઈ વગર કામ કરે છે? [ gu ] | hint: શું AirQube ઇન્ટરનેટ અથવા વાઈફાઈ વગર કામ કરે છે?
+hi1-gtts | auto: AirQube क्या है और Q08 में कितने रिले होते हैं? [ hi ] | hint: AirQube क्या है और Q08 में कितने रिले होते हैं?
+hi1-hi-IN-MadhurNeural | auto: AirQube क्या है और Q08 में कितने रिले होते हैं? [ hi ] | hint: AirQube क्या है और Q08 में कितने रिले होते हैं?
+hi1-hi-IN-SwaraNeural | auto: AirQube क्या है और Q08 में कितने रिले होते हैं? [ hi ] | hint: AirQube क्या है और Q08 में कितने रिले होते हैं?
+hi2-gtts | auto: AirQube Q04 Pro और Q08 में क्या अंतर है? [ hi ] | hint: AirQube Q04 Pro और Q08 में क्या अंतर है?
+hi2-hi-IN-MadhurNeural | auto: AirQube Q04 Pro और Q08 में क्या अंतर है? [ hi ] | hint: AirQube Q04 Pro और Q08 में क्या अंतर है?
+hi2-hi-IN-SwaraNeural | auto: AirQube Q04 Pro और Q08 में क्या अंतर है? [ hi ] | hint: AirQube Q04 Pro और Q08 में क्या अंतर है?
+hi3-gtts | auto: क्या AirQube इंटरनेट या वाइफाई के बिना काम करता है? [ hi ] | hint: क्या AirQube इंटरनेट या वाइफाई के बिना काम करता है?
+hi3-hi-IN-MadhurNeural | auto: क्या AirQube इंटरनेट या वाइफाई के बिना काम करता है? [ hi ] | hint: क्या AirQube इंटरनेट या वाइफाई के बिना काम करता है?
+hi3-hi-IN-SwaraNeural | auto: क्या AirQube इंटरनेट या वाइफाई के बिना काम करता है? [ hi ] | hint: क्या AirQube इंटरनेट या वाइफाई के बिना काम करता है?
+gu1-gu-IN-DhwaniNeural-noisy | auto: AirQube માં કેટલા રીલે છે. [ gu ] | hint: AirQube માં કેટલા રીલે છે.
+gu1-gu-IN-DhwaniNeural-phone | auto: AirQube માં કેટલા જીરે છે. [ gu ] | hint: AirQube માં કેટલા જીરે છે.
+gu1-gu-IN-NiranjanNeural-noisy | auto: AirQube માં કેટલા રીલે છે. [ gu ] | hint: AirQube માં કેટલા રીલે છે.
+gu1-gu-IN-NiranjanNeural-phone | auto: AirQube માં કેટલા રીલે છે? [ gu ] | hint: AirQube માં કેટલા રીલે છે?
+gu2-gu-IN-DhwaniNeural-noisy | auto: AirQube Pro અનકે માં શું ફરક છે? [ gu ] | hint: AirQube Pro અનકે માં શું ફરક છે?
+gu2-gu-IN-DhwaniNeural-phone | auto: AirQube Pro અનક્કે આને માં શું ફરક છે? [ gu ] | hint: AirQube Pro અનક્કે આને માં શું ફરક છે?
+gu2-gu-IN-NiranjanNeural-noisy | auto: AirQube Pro અનેમાં શું ફરક છે? [ gu ] | hint: AirQube Pro અનેમાં શું ફરક છે?
+gu2-gu-IN-NiranjanNeural-phone | auto: AirQube Pro અનેમાં શું ફરક છે? [ gu ] | hint: AirQube Pro અનેમાં શું ફરક છે?
+gu3-gu-IN-DhwaniNeural-noisy | auto: શું એરક્યુગ ઇન્ટરનેટ અથવા વાઈફાઈ વગર કામ કરે છે? [ gu ] | hint: શું એરક્યુગ ઇન્ટરનેટ અથવા વાઈફાઈ વગર કામ કરે છે?
+gu3-gu-IN-DhwaniNeural-phone | auto: શું AirQube ઇન્ટલેટ અથવા વાઈફાઈ વગર કામ કરે છે? [ gu ] | hint: શું AirQube ઇન્ટલેટ અથવા વાઈફાઈ વગર કામ કરે છે?
+gu3-gu-IN-NiranjanNeural-noisy | auto: શું એરક્યુગ ઇન્ટરનેટ અથવા વાઈફાઈ વગર કામ કરે છે? [ gu ] | hint: શું એરક્યુગ ઇન્ટરનેટ અથવા વાઈફાઈ વગર કામ કરે છે?
+gu3-gu-IN-NiranjanNeural-phone | auto: શુ એર્ક્યુગ ઇન્ટરનેટ અથવા વાઈફાઈ વગર કામ કરે છે? [ gu ] | hint: શુ એર્ક્યુગ ઇન્ટરનેટ અથવા વાઈફાઈ વગર કામ કરે છે?
+hi1-hi-IN-MadhurNeural-noisy | auto: AirQube क्या है और Q08 में कितने रिले होते हैं? [ hi ] | hint: AirQube क्या है और Q08 में कितने रिले होते हैं?
+hi1-hi-IN-MadhurNeural-phone | auto: AirQube क्या है और Q08 में कितने रिले होते हैं? [ hi ] | hint: AirQube क्या है और Q08 में कितने रिले होते हैं?
+hi2-hi-IN-MadhurNeural-noisy | auto: AirQube Q04 Pro और Q08 में क्या अंतर है? [ hi ] | hint: AirQube Q04 Pro और Q08 में क्या अंतर है?
+hi2-hi-IN-MadhurNeural-phone | auto: AirQube Q04 Pro और Q08 में क्या अंतर है? [ hi ] | hint: AirQube Q04 Pro और Q08 में क्या अंतर है?
+hi3-hi-IN-MadhurNeural-noisy | auto: क्या AirQube इंटरनेट या वाइफाई के बिना काम करता है? [ hi ] | hint: क्या AirQube इंटरनेट या वाइफाई के बिना काम करता है?
+hi3-hi-IN-MadhurNeural-phone | auto: क्या AirQube इंटरनेट या वाइफाई के बिना काम करता है? [ hi ] | hint: क्या AirQube इंटरनेट या वाइफाई के बिना काम करता है?

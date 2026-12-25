@@ -1,0 +1,20 @@
+[Unit]
+Description=AirBot speech-to-text proxy (Groq whisper-large-v3 with language hint)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 -u /opt/airbot-stt/stt_proxy.py
+EnvironmentFile=/etc/airbot-stt/env
+Environment=BIND=127.0.0.1 PORT=8791
+Restart=always
+RestartSec=3
+MemoryMax=80M
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

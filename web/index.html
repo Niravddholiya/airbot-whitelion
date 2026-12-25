@@ -58,6 +58,13 @@
 
   <footer id="composer" class="composer" hidden>
     <div id="voiceStatus" class="voice-status" role="status" hidden></div>
+    <div class="voice-lang" role="radiogroup" aria-label="Voice language">
+      <span class="voice-lang-label">Voice language</span>
+      <button type="button" class="lang-btn" role="radio" data-lang="auto" aria-checked="true">Auto</button>
+      <button type="button" class="lang-btn" role="radio" data-lang="en" aria-checked="false">English</button>
+      <button type="button" class="lang-btn" role="radio" data-lang="hi" aria-checked="false" lang="hi">हिंदी</button>
+      <button type="button" class="lang-btn" role="radio" data-lang="gu" aria-checked="false" lang="gu">ગુજરાતી</button>
+    </div>
     <div class="composer-row">
       <textarea id="textInput" rows="1" maxlength="1000" placeholder="Ask about AirQube..." aria-label="Your question"></textarea>
       <button id="micBtn" class="round-btn mic" type="button" aria-label="Ask by voice" title="Ask by voice">
