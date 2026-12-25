@@ -84,10 +84,18 @@
   var LANG_NOTE = /\s*\[(?:Voice language|Spoken reply): (English|Hindi|Gujarati)\]\s*/g;
   // Every question carries a hidden search hint so the keyword index always finds the core "What is AirQube / Whitelion" knowledge,
   // including for Hindi and Gujarati questions (the keyword index cannot read Hindi/Gujarati script).
+  // Visitors often say or type Whitelion as "White Lion", "White Line", "Whitelioen", "Whiteleon" etc.
+  // Normalise every close phonetic variant (Latin, Devanagari, Gujarati) to "Whitelion".
+  var WL_LATIN = /(^|[^A-Za-z])(?:white|whit|whyt|wite)[\s.\-_]*(?:li(?:on|ons|ne|nes|oen|en|an|yn|n|ns)|le(?:on|ons|oen|an|en)|ly(?:on|ons|n)|loi(?:n|en)|leo)(?![A-Za-z])/gi;
+  var WL_DEVA = /(?:व्हाइट|व्हाईट|वाइट|वाईट|ह्वाइट|ह्वाईट)[\s.\-]*(?:लाइन|लायन|लियन|लियोन|लीयन|लिन|लॉयन|लियॉन|लायोन|लाएन)/g;
+  var WL_GUJA = /(?:વ્હાઈટ|વ્હાઇટ|વાઈટ|વાઇટ|હ્વાઈટ|હ્વાઇટ)[\s.\-]*(?:લાઈન|લાઇન|લાયન|લીયન|લિયન|લિઓન|લીઓન|લિન|લાયોન|લીયોન)/g;
+  function normaliseWhitelion(t) {
+    return String(t == null ? '' : t).replace(WL_LATIN, '$1Whitelion').replace(WL_DEVA, 'Whitelion').replace(WL_GUJA, 'Whitelion');
+  }
   var HINT_NOTE = /\s*\[Hint:[^\]]*\]\s*/g;
   function stripLangNote(t) { return String(t == null ? '' : t).replace(LANG_NOTE, ' ').replace(HINT_NOTE, ' ').trim(); }
   var SEARCH_MAP = [
-    [/\bwhite[\s-]*li(?:ne|on)\b|\bwhiteline\b|व्हाइट[\s]*लायन|व्हाईट[\s]*लायन|વ્હાઇટ[\s]*લાયન|વ્હાઈટ[\s]*લાયન|વાઈટ[\s]*લાયન/i, 'Whitelion'],
+    [/\bwhitelion\b|\bwhite[\s-]*li(?:ne|on)\b|\bwhiteline\b|व्हाइट[\s]*लायन|व्हाईट[\s]*लायन|વ્હાઇટ[\s]*લાયન|વ્હાઈટ[\s]*લાયન|વાઈટ[\s]*લાયન/i, 'Whitelion'],
     [/एयर[\s]*क्यूब|एयरक्यूब|એર[\s]*ક્યુબ|એરક્યુબ|\bair[\s-]*cube\b|\bairqube\b/i, 'AirQube'],
     [/एयर[\s]*होम|એર[\s]*હોમ|\bair[\s-]*home\b/i, 'AirHome Pro app'],
     [/एयर[\s]*लॉक|એર[\s]*લોક|स्मार्ट[\s]*लॉक|સ્માર્ટ[\s]*લોક/, 'AirLock smart lock'],
@@ -411,10 +419,10 @@
   }
 
   async function send(text, apiText) {
-    text = String(text || '').trim();
+    text = normaliseWhitelion(String(text || '')).trim();
     if (!text || state.busy || !state.lead) return;
     addMessage('user', text);
-    var queryText = (apiText ? String(apiText) : text) + searchHint(text);
+    var queryText = normaliseWhitelion(apiText ? String(apiText) : text) + searchHint(text);
     $('textInput').value = ''; autoGrow();
     setBusy(true);
     var bub = addMessage('bot', '');
@@ -697,6 +705,7 @@
       var out = await transcribe(wav, rec.lang);
       if (!out.text) { toast('Sorry, I could not hear that clearly. Please try again or type your question.'); }
       else {
+        out.text = normaliseWhitelion(out.text);
         $('textInput').value = out.text; autoGrow();
         var lang = rec.lang !== 'auto' ? rec.lang : out.language;
         if (!lang || lang === 'auto') lang = scriptLang(out.text);

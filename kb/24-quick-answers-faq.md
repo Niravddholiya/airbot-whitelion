@@ -9,6 +9,15 @@ Short question-and-answer pairs taken from the AirQube knowledge files.
 ## How many relays does Q08 have?
 - Q08 has 4 relays, each supporting up to 16 A.
 
+## Finish and material of Q04, Q08 and Q04 Pro
+- What material or finish do Q04, Q08 and Q04 Pro come in? Q04, Q08 and Q04 Pro come in a matte black metal finish.
+- Finish: matte black metal for Q04, Q08 and Q04 Pro.
+
+## Difference between Q04, Q08 and Q04 Pro
+- Q04: matte black metal finish; 4 relays (16A) or custom scenes; two-way linkage, memory recall.
+- Q08: matte black metal finish; 4 switches (16A) + 4 scenes; motion wake-up, haptic feedback; custom icons and names.
+- Q04 Pro: matte black metal finish; integrated TFT smart display; 4 relays (10A) + 4 scenes; 4 dimming + 3 curtain groups.
+
 ## Warranty
 - What is the warranty on AirQube products? What is the warranty? Warranty period of AirQube products:
 - 5-year warranty: Q04, Q08, Q04 Pro, Q91, Q92.

@@ -2,6 +2,9 @@
 
 Source: Whitelion AirQube comparison spreadsheet (sheet "AirQube").
 
+## Finish
+- Q04, Q08 and Q04 Pro now come in a matte black metal finish
+
 ## Functions
 - Q04: 4 Relay Or 4 Scenes.
 - Q08: 4 Relay + 4 Scenes.

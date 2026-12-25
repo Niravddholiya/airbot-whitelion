@@ -32,6 +32,30 @@ _hits = defaultdict(deque)
 _lock = threading.Lock()
 
 
+
+# Visitors often say or type Whitelion as "White Lion", "White Line", "Whitelioen", "Whiteleon" etc.
+# Normalise every close phonetic variant (Latin, Devanagari, Gujarati) to "Whitelion".
+_WL_LATIN = re.compile(
+    r"(?<![A-Za-z])(?:white|whit|whyt|wite)[\s.\-_]*"
+    r"(?:li(?:on|ons|ne|nes|oen|en|an|yn|n|ns)|le(?:on|ons|oen|an|en)|ly(?:on|ons|n)|loi(?:n|en)|leo)"
+    r"(?![A-Za-z])",
+    re.IGNORECASE)
+_WL_DEVA = re.compile(
+    r"(?:\u0935\u094d\u0939\u093e\u0907\u091f|\u0935\u094d\u0939\u093e\u0908\u091f|\u0935\u093e\u0907\u091f|\u0935\u093e\u0908\u091f|\u0939\u094d\u0935\u093e\u0907\u091f|\u0939\u094d\u0935\u093e\u0908\u091f)[\s.\-]*"
+    "(?:\u0932\u093e\u0907\u0928|\u0932\u093e\u0908\u0928|\u0932\u093e\u092f\u0928|\u0932\u093f\u092f\u0928|\u0932\u093f\u092f\u094b\u0928|\u0932\u0940\u092f\u0928|\u0932\u093f\u0928|\u0932\u0949\u092f\u0928|\u0932\u093f\u092f\u0949\u0928|\u0932\u093e\u092f\u094b\u0928|\u0932\u093e\u090f\u0928)")
+_WL_GUJA = re.compile(
+    r"(?:\u0ab5\u0acd\u0ab9\u0abe\u0a88\u0a9f|\u0ab5\u0acd\u0ab9\u0abe\u0a87\u0a9f|\u0ab5\u0abe\u0a88\u0a9f|\u0ab5\u0abe\u0a87\u0a9f|\u0ab9\u0acd\u0ab5\u0abe\u0a88\u0a9f|\u0ab9\u0acd\u0ab5\u0abe\u0a87\u0a9f)[\s.\-]*"
+    "(?:\u0ab2\u0abe\u0a88\u0aa8|\u0ab2\u0abe\u0a87\u0aa8|\u0ab2\u0abe\u0aaf\u0aa8|\u0ab2\u0ac0\u0aaf\u0aa8|\u0ab2\u0abf\u0aaf\u0aa8|\u0ab2\u0abf\u0a93\u0aa8|\u0ab2\u0ac0\u0a93\u0aa8|\u0ab2\u0abf\u0aa8|\u0ab2\u0abe\u0aaf\u0acb\u0aa8|\u0ab2\u0ac0\u0aaf\u0acb\u0aa8)")
+
+
+def normalise_whitelion(text):
+    if not text:
+        return text
+    for rx in (_WL_LATIN, _WL_DEVA, _WL_GUJA):
+        text = rx.sub("Whitelion", text)
+    return text
+
+
 def log(*a):
     print(time.strftime("%Y-%m-%d %H:%M:%S"), *a, file=sys.stderr, flush=True)
 
@@ -135,7 +159,7 @@ def transcribe(fdata, fname, fctype, lang):
             text = j2["text"].strip()
             code = "gu"
             rerun = True
-    return 200, {"text": text, "language": code, "detected": det, "rerun_gu": rerun}
+    return 200, {"text": normalise_whitelion(text), "language": code, "detected": det, "rerun_gu": rerun}
 
 
 class H(BaseHTTPRequestHandler):

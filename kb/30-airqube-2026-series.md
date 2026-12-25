@@ -1,6 +1,6 @@
 # AirQube 2026: the connected smart-home ecosystem by Whitelion
 Source: Whitelion deck "Introducing the New Series: AirQube – More With Less" (2026).
-- AirQube: "More With Less." A connected smart-home ecosystem by Whitelion, built on Zigbee, designed in glass, controlled your way.
+- AirQube: "More With Less." A connected smart-home ecosystem by Whitelion, built on Zigbee, controlled your way. Q04, Q08 and Q04 Pro now come in a matte black metal finish.
 - AirQube connects switches, sockets, displays, lighting, curtains, locks and sensors into one coordinated ecosystem, controlled from one app. It moves from controlling devices to controlling the home, and from fixed configurations to flexible experiences.
 - AirQube is a smart home automation ecosystem. It is not an air purifier or air-quality product.
 ## Why Zigbee
@@ -8,11 +8,19 @@ Source: Whitelion deck "Introducing the New Series: AirQube – More With Less" 
 - Zigbee is the AirQube core: designed for low-power smart-home devices such as switches, sensors, remotes, controllers and lighting. In the mesh network, powered devices relay messages, and local scenes and automation run on the gateway.
 - AirGateway G1: 128 Zigbee devices. G1 Pro: 200 Zigbee + 16 Bluetooth devices; G1 Pro supports Matter-compatible devices, with Ethernet and PoE.
 ## Ways to control one home
-- Push button (glass push-button panel), App, Remote (simple buttons for grandparents), Voice (Morning, Movie and Guest mode), Apple Watch, Knob (tactile, design-led control) and CarPlay (Away or Welcome mode from the car).
+- Push button (matte black metal push-button panel), App, Remote (simple buttons for grandparents), Voice (Morning, Movie and Guest mode), Apple Watch, Knob (tactile, design-led control) and CarPlay (Away or Welcome mode from the car).
 - Voice scenes: Morning dressing time (lights to full brightness, curtains open), Movie mode (lights dim, curtains close), Guest mode. iPhone users: Siri. Android users: Alexa or Google Home.
 - Apple Watch: run scenes from the wrist. Widgets and Control Centre: lights off, curtains closed from the lock screen. Geo-fencing: lights, AC and ambience ready as you arrive. CarPlay: run Welcome and open the gate and lock, or trigger Away mode.
 - Coming home: unlock the door and the Welcome scene runs (lights on, curtains open). Memory Recall: when electricity returns after a power cut, each switch goes back to its last state. Backlight and Scheduling: schedule routines and the panels' backlight.
-- Push Button: one AirQube glass push-button panel runs lights, curtains and scenes, the work of several switchboards. AirRemote: clear physical buttons for lights and scenes, for grandparents and elders.
+- Push Button: one AirQube matte black metal push-button panel runs lights, curtains and scenes, the work of several switchboards. AirRemote: clear physical buttons for lights and scenes, for grandparents and elders.
+## AirQube panels: Q04, Q08 and Q04 Pro (confirmed specs)
+- Finish: Q04, Q08 and Q04 Pro now come in a matte black metal finish.
+- Q04 (smart control): matte black metal finish; 4 relays (16A) or custom scenes; two-way linkage, memory recall.
+- Q08 (smart control): matte black metal finish; 4 switches (16A) + 4 scenes; motion wake-up, haptic feedback; custom icons and names.
+- Q04 Pro (display and control): matte black metal finish; integrated TFT smart display; 4 relays (10A) + 4 scenes; 4 dimming + 3 curtain groups.
+- More with Less: 4 relay controls, 4 custom scenes, 4 dimming groups, 3 curtain groups. Fewer panels on the wall and cleaner interiors. Q04 Pro has motion wake-up, a time and weather display, and needs no engraving.
+- Q04 Pro screen: curtains (up to 3 curtain groups: open, close and pause), dimming (up to 4 dimmer groups), tuning (brightness, colour temperature and RGB), scenes and relay (Welcome, Relax, Movie and All Off). Customisable: sleep time, number of functions, common page, motion detection range, memory recall.
+
 ## AirQube ecosystem products
 - Panels, AirDisplay, sockets, AirLock, AirCurtain, AirGateway, AirSensor, AirBlaster, AirDriver and AirRemote.
 - Sockets: Q91 (13A universal socket, premium black glass, flame-retardant PC base); Q92 (13A universal socket, USB + Type-C ports, 36W charging).

@@ -7,7 +7,8 @@ Source: AirQube Product Knowledge booklet, pages 13, 23–25.
 - Multiple appliances can be operated with one tap through customised scenes.
 - Existing automation can be modified: automation settings can be modified through the application.
 - Conversion between relays and scenes varies by model:
-  - Q04: a relay can be converted into a scene, and a scene into a relay, through the application.
+  - Finish: the AirQube smart panels Q04, Q08 and Q04 Pro come in a matte black metal finish.
+- Q04: a relay can be converted into a scene, and a scene into a relay, through the application.
   - Q08: a relay can be converted into a scene through the application; a scene can be converted into a relay through the backend module, rated at 2.5 A per switch.
   - Q04 Pro and Z04: relay-to-scene and scene-to-relay conversion are not supported.
 

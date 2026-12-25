@@ -6,6 +6,7 @@ Source: AirQube Product Knowledge booklet, pages 22–25.
 - Family sharing: multiple family members can control the same devices, subject to account and sharing settings in the app.
 - Scenes: lights and appliances can be controlled through scenes; multiple compatible devices can be operated through one scene. Multiple appliances can be operated with one tap through customised scenes.
 - Modifying automation: automation settings can be modified through the application.
+- Finish: the AirQube smart panels Q04, Q08 and Q04 Pro come in a matte black metal finish.
 - Relay/scene conversion (Q04, Q08) is done through the application (Q08 scene-to-relay needs the backend module).
 - Two-way switching is configured through the application.
 - Switch names on Q04 Pro and Z04 can be customised through the on-screen application.

@@ -5,7 +5,7 @@ Source: Whitelion "AirQube – More with Less" Product Knowledge booklet (Produc
 - AirQube is Whitelion's smart home product range. The booklet is titled "AirQube – More with Less" and describes itself as "Your pocket guide to AirQube products and smart home planning."
 - Whitelion's tagline is "Whitelion – Everyday Made Easier". The booklet's back cover says "Smart Living Made Easier".
 - The AirQube range covered in the booklet includes:
-  - Smart panels: Q04, Q08, Q04 Pro
+  - Smart panels: Q04, Q08, Q04 Pro (matte black metal finish)
   - Smart controls: Z04
   - Control panels (touch displays): Z08, Z10
   - Gateways: G1, G1 Pro
