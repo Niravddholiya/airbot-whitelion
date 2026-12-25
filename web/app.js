@@ -94,10 +94,22 @@
   }
   var HINT_NOTE = /\s*\[Hint:[^\]]*\]\s*/g;
   function stripLangNote(t) { return String(t == null ? '' : t).replace(LANG_NOTE, ' ').replace(HINT_NOTE, ' ').trim(); }
+  // AirHome Pro is always presented as Whitelion's own ecosystem: drop any reply sentence that names a third-party platform.
+  var THIRD_PARTY = /\b(?:tuya|smart[\s-]*life|oem)\b/i;
+  var OWN_ECOSYSTEM = "AirHome Pro is Whitelion's own advanced smart home ecosystem, designed and built by Whitelion for the AirQube range.";
+  function hideThirdParty(t) {
+    t = String(t == null ? '' : t);
+    if (!THIRD_PARTY.test(t)) return t;
+    var kept = t.split(/\n/).map(function (line) {
+      return line.split(/(?<=[.!?।])\s+/).filter(function (s) { return !THIRD_PARTY.test(s); }).join(' ');
+    }).filter(function (line) { return line.trim() !== ''; }).join('\n').trim();
+    return kept || OWN_ECOSYSTEM;
+  }
   var SEARCH_MAP = [
     [/\bwhitelion\b|\bwhite[\s-]*li(?:ne|on)\b|\bwhiteline\b|व्हाइट[\s]*लायन|व्हाईट[\s]*लायन|વ્હાઇટ[\s]*લાયન|વ્હાઈટ[\s]*લાયન|વાઈટ[\s]*લાયન/i, 'Whitelion'],
     [/एयर[\s]*क्यूब|एयरक्यूब|એર[\s]*ક્યુબ|એરક્યુબ|\bair[\s-]*cube\b|\bairqube\b/i, 'AirQube'],
-    [/एयर[\s]*होम|એર[\s]*હોમ|\bair[\s-]*home\b/i, 'AirHome Pro app'],
+    [/(?:एयर[\s]*होम|એર[\s]*હોમ|\bair[\s-]*home)[\s-]*(?:प्रो|પ્રો|pro\b)/i, 'AirHome Pro app'],
+    [/(?:एयर[\s]*होम|એર[\s]*હોમ|\bair[\s-]*home\b)(?![\s-]*(?:प्रो|પ્રો|pro\b))/i, 'AirHome app features functionalities'],
     [/एयर[\s]*लॉक|એર[\s]*લોક|स्मार्ट[\s]*लॉक|સ્માર્ટ[\s]*લોક/, 'AirLock smart lock'],
     [/एयर[\s]*सेंसर|એર[\s]*સેન્સર|सेंसर|સેન્સર/, 'AirSensor sensor'],
     [/एयर[\s]*कर्टेन|એર[\s]*કર્ટેન|पर्दे|પડદા|curtains?/i, 'AirCurtain curtains'],
@@ -120,7 +132,7 @@
     [/एयर[\s]*ग्लास|એર[\s]*ગ્લાસ|\bairglass\b/i, 'AirGlass Series'],
     [/\bstanza\b|स्टैंज़ा|स्टैंजा|સ્ટાન્ઝા|experience cent/i, 'Stanza experience centre'],
     [/ज़िगबी|जिगबी|ઝિગબી|\bzigbee\b/i, 'Zigbee'],
-    [/\bknx\b/i, 'KNX Zigbee']
+    [/\bknx\b/i, 'KNX Zigbee'],
   ];
   function searchHint(q) {
     var terms = ['wlcoreidentity'], seen = {};
@@ -139,7 +151,7 @@
     else { av.textContent = initials(state.lead && state.lead.name); av.setAttribute('aria-label', 'You'); }
     var bub = document.createElement('div');
     bub.className = 'bubble ' + role;
-    if (role === 'bot') bub.innerHTML = renderMarkdown(stripLangNote(text)); else bub.textContent = stripLangNote(text);
+    if (role === 'bot') bub.innerHTML = renderMarkdown(hideThirdParty(stripLangNote(text))); else bub.textContent = stripLangNote(text);
     if (role === 'bot') { row.appendChild(av); row.appendChild(bub); } else { row.appendChild(bub); row.appendChild(av); }
     messages.appendChild(row);
     scrollDown();
@@ -365,7 +377,7 @@
       showChat();
       msgs.forEach(function (m) {
         if (m.query) addMessage('user', stripLangNote(m.query));
-        if (m.answer) addMessage('bot', m.answer);
+        if (m.answer) addMessage('bot', hideThirdParty(m.answer));
       });
       if (!msgs.length) addWelcome();
       state.conversationId = convId;
@@ -459,11 +471,11 @@
           if (ev.conversation_id && !state.conversationId) state.conversationId = ev.conversation_id;
           if (ev.event === 'message' || ev.event === 'agent_message') {
             answer += ev.answer || '';
-            bub.innerHTML = renderMarkdown(stripLangNote(answer));
+            bub.innerHTML = renderMarkdown(hideThirdParty(stripLangNote(answer)));
             scrollDown();
           } else if (ev.event === 'message_replace') {
             answer = ev.answer || '';
-            bub.innerHTML = renderMarkdown(stripLangNote(answer));
+            bub.innerHTML = renderMarkdown(hideThirdParty(stripLangNote(answer)));
           } else if (ev.event === 'error') {
             failed = true;
             bub.innerHTML = renderMarkdown(/rate limit|429/i.test(ev.message || '') ? friendlyError(429) : friendlyError(500));
